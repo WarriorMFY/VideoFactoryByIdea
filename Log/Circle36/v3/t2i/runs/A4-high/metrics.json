@@ -1,0 +1,47 @@
+{
+ "anchor": {
+  "file": "anchor.png",
+  "size": "880x1184",
+  "luma_mean": 158.0,
+  "luma_std": 54.5,
+  "sat_mean": 20.6,
+  "lap_var": 116.8,
+  "face_ratio": null
+ },
+ "runs": [
+  {
+   "file": "out_1.png",
+   "size": "1248x1664",
+   "ncc_global": 0.0984,
+   "ssim_gray": 0.4702,
+   "edge_ssim": 0.5559,
+   "luma_mean": 128.7,
+   "d_luma_pct": -18.5,
+   "luma_std": 76.2,
+   "sat_mean": 33.7,
+   "d_sat_pct": 63.5,
+   "hist_l1": 0.7789,
+   "lap_var": 360.2,
+   "face_ratio": null,
+   "face_ratio_x": null,
+   "face_ssim": null
+  },
+  {
+   "file": "out_2.png",
+   "size": "1248x1664",
+   "ncc_global": 0.1635,
+   "ssim_gray": 0.5185,
+   "edge_ssim": 0.582,
+   "luma_mean": 140.7,
+   "d_luma_pct": -11.0,
+   "luma_std": 61.2,
+   "sat_mean": 50.0,
+   "d_sat_pct": 142.9,
+   "hist_l1": 0.8089,
+   "lap_var": 321.7,
+   "face_ratio": null,
+   "face_ratio_x": null,
+   "face_ssim": null
+  }
+ ]
+}

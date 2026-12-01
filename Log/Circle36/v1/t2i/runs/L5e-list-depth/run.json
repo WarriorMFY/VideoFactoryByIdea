@@ -1,0 +1,18 @@
+{
+  "id": "L5e-list-depth",
+  "group": "L5e",
+  "ts": "2026-12-01 09:56:26",
+  "webapp": "2046794551444119554",
+  "params": {
+    "aspect_ratio": "3:4",
+    "resolution": "1k"
+  },
+  "prompt": "景别为大远景：人物全身完整可见，人物身高约占画幅高度的0.25倍，人物站在画幅中央，头顶以上与脚下各留出大面积空白。\n纪实摄影，平光，空旷的废弃厂房内部，水泥地面向远处延伸至消失点，左右两排立柱从近到远依次变小，顶部钢梁横跨。\n一个人，短发，穿灰色圆领长袖上衣与深灰色长裤，面向镜头站立，双脚并拢，双臂自然下垂，表情平静，直视镜头。\n摄影机与人物胸同高，正对人物，水平机位，不俯不仰。\n自然色彩，整个画面清晰对焦，前景与背景同样清楚，无滤镜，无风格化处理。",
+  "prompt_sha1": "e3fbb8d1d9f382563789c85f942c95e60fb83c23",
+  "task_id": "2127582569750028290",
+  "charged": 11.53,
+  "file": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\t2i\\runs\\L5e-list-depth\\out.png",
+  "status": "ok",
+  "note": "factorial=L5e-list-depth",
+  "wall": "94s"
+}

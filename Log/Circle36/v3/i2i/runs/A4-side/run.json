@@ -1,0 +1,28 @@
+{
+  "id": "A4-side",
+  "group": "A4",
+  "variable": "机位",
+  "level": "侧视",
+  "ts": "2026-12-01 17:27:46",
+  "channel": "single",
+  "webapp": "2124664476476731393",
+  "params": {
+    "channel": "single"
+  },
+  "prompt": "1.机位：画面从人物正左侧拍摄。只有左耳与左半边脸，鼻尖突出在脸颊轮廓之外，右眼与右耳都不可见。",
+  "prompt_sha1": "16de1eb0bca66c72a77c12f4fa4718155b7db99d",
+  "anchor": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\i2i\\runs\\A4-side\\anchor.png",
+  "anchor_sha1": "bc6b6d8e9f968433e59c27d8cbe8536596cdbdc6",
+  "ref": null,
+  "ref_sha1": null,
+  "ref2": null,
+  "ref2_sha1": null,
+  "task_id": "2127696166236946433",
+  "charged": 9.69,
+  "files": [
+    "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\i2i\\runs\\A4-side\\out.png"
+  ],
+  "status": "ok",
+  "note": "",
+  "wall": "57s"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "L4b-nolist",
+  "group": "L4b",
+  "ts": "2026-12-01 09:40:45",
+  "webapp": "2046794551444119554",
+  "params": {
+    "aspect_ratio": "3:4",
+    "resolution": "1k"
+  },
+  "prompt": "景别为特写：画面下缘落在人物下巴处，下巴以下不入画，画面上缘紧贴发顶上方留极少空白，面部占满画幅高度。\n纪实摄影，平光室内，白灰色墙面无装饰，浅灰色木地板。\n一个人，短发，穿灰色圆领长袖上衣，面向镜头站立，表情平静，直视镜头。\n摄影机与人物胸同高，正对人物，水平机位，不俯不仰。\n自然色彩，整个画面清晰对焦，前景与背景同样清楚，无滤镜，无风格化处理。",
+  "prompt_sha1": "02b6f54902538f376fd4e89e5e61a4192fd3cc62",
+  "task_id": "2127578621240627202",
+  "charged": 10.9,
+  "file": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\t2i\\runs\\L4b-nolist\\out.png",
+  "status": "ok",
+  "note": "close no-body-list",
+  "wall": "55s"
+}

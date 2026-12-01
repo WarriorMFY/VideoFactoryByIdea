@@ -1,0 +1,28 @@
+{
+  "id": "A4-high-r2",
+  "group": "A4",
+  "variable": "机位",
+  "level": "俯视",
+  "ts": "2026-12-01 17:29:31",
+  "channel": "single",
+  "webapp": "2124664476476731393",
+  "params": {
+    "channel": "single"
+  },
+  "prompt": "1.机位：摄影机在人物头顶上方约一米处，镜头朝下对着人物。画面里看得到头顶发旋与双肩的俯视弧线，看不到下巴的下侧。",
+  "prompt_sha1": "dc8957b4d4f51e96a15ee4038725fb5e407d1bdc",
+  "anchor": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\i2i\\runs\\A4-high-r2\\anchor.png",
+  "anchor_sha1": "bc6b6d8e9f968433e59c27d8cbe8536596cdbdc6",
+  "ref": null,
+  "ref_sha1": null,
+  "ref2": null,
+  "ref2_sha1": null,
+  "task_id": "2127696603249856514",
+  "charged": 9.86,
+  "files": [
+    "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\i2i\\runs\\A4-high-r2\\out.png"
+  ],
+  "status": "ok",
+  "note": "",
+  "wall": "58s"
+}

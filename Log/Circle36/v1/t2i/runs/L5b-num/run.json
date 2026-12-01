@@ -1,0 +1,18 @@
+{
+  "id": "L5b-num",
+  "group": "L5b",
+  "ts": "2026-12-01 09:48:14",
+  "webapp": "2046794551444119554",
+  "params": {
+    "aspect_ratio": "3:4",
+    "resolution": "1k"
+  },
+  "prompt": "景别为大远景：人物全身完整可见，人物身高约占画幅高度的0.25倍，人物站在画幅中央，头顶以上与脚下各留出大面积空白。\n纪实摄影，平光室内，白灰色墙面无装饰，浅灰色木地板。\n一个人，短发，穿灰色圆领长袖上衣与深灰色长裤，面向镜头站立，双脚并拢，双臂自然下垂，表情平静，直视镜头。\n摄影机与人物胸同高，正对人物，水平机位，不俯不仰。\n自然色彩，整个画面清晰对焦，前景与背景同样清楚，无滤镜，无风格化处理。",
+  "prompt_sha1": "42c6e6055957fa534a7dcc40b8111bfd774aec90",
+  "task_id": "2127580505422647298",
+  "charged": 11.05,
+  "file": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\t2i\\runs\\L5b-num\\out.png",
+  "status": "ok",
+  "note": "wide numeric ratio 0.25",
+  "wall": "61s"
+}

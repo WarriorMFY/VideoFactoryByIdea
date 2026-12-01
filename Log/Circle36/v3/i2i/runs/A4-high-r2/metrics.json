@@ -1,0 +1,30 @@
+{
+ "anchor": {
+  "file": "anchor.png",
+  "size": "880x1184",
+  "luma_mean": 158.0,
+  "luma_std": 54.5,
+  "sat_mean": 20.6,
+  "lap_var": 116.8,
+  "face_ratio": null
+ },
+ "runs": [
+  {
+   "file": "out.png",
+   "size": "2160x3840",
+   "ncc_global": -0.0526,
+   "ssim_gray": 0.5122,
+   "edge_ssim": 0.7048,
+   "luma_mean": 134.8,
+   "d_luma_pct": -14.7,
+   "luma_std": 61.1,
+   "sat_mean": 13.1,
+   "d_sat_pct": -36.4,
+   "hist_l1": 0.6978,
+   "lap_var": 374.2,
+   "face_ratio": null,
+   "face_ratio_x": null,
+   "face_ssim": null
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "L5c-min",
+  "group": "L5c",
+  "ts": "2026-12-01 09:52:23",
+  "webapp": "2046794551444119554",
+  "params": {
+    "aspect_ratio": "3:4",
+    "resolution": "1k"
+  },
+  "prompt": "景别为大远景：人物全身完整可见，人物身高约占画幅高度的0.25倍，人物站在画幅中央，头顶以上与脚下各留出大面积空白。\n纪实摄影，平光，空旷的废弃厂房内部，水泥地面向远处延伸至消失点，左右两排立柱从近到远依次变小，顶部钢梁横跨。\n一个人，站在画幅中央。\n摄影机与人物胸同高，正对人物，水平机位，不俯不仰。\n自然色彩，整个画面清晰对焦，前景与背景同样清楚，无滤镜，无风格化处理。",
+  "prompt_sha1": "88d6a840bd9d68b8b765707b07b13aa483c62067",
+  "task_id": "2127581551100387329",
+  "charged": 11.02,
+  "file": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\t2i\\runs\\L5c-min\\out.png",
+  "status": "ok",
+  "note": "wide minimal list + depth",
+  "wall": "59s"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "A4-high",
+  "group": "A4",
+  "variable": "机位",
+  "level": "俯视",
+  "ts": "2026-12-01 15:51:33",
+  "webapp": "2114585366186516481",
+  "params": {
+    "n": 2,
+    "aspect_ratio": "3:4 (Portrait Standard)"
+  },
+  "prompt": "1.机位：摄影机在人物头顶上方约一米处，镜头朝下对着人物。画面里看得到头顶发旋与双肩的俯视弧线，看不到下巴的下侧。",
+  "prompt_sha1": "dc8957b4d4f51e96a15ee4038725fb5e407d1bdc",
+  "anchor": "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\t2i\\runs\\A4-high\\anchor.png",
+  "anchor_sha1": "bc6b6d8e9f968433e59c27d8cbe8536596cdbdc6",
+  "task_id": "2127672072183439361",
+  "charged": 21.42,
+  "files": [
+    "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\t2i\\runs\\A4-high\\out_1.png",
+    "D:\\Data\\QoderWorkArea\\CardVideoMethod\\Log\\Circle36\\v3\\t2i\\runs\\A4-high\\out_2.png"
+  ],
+  "per_image": 10.71,
+  "status": "ok",
+  "note": "",
+  "wall": "126s"
+}
