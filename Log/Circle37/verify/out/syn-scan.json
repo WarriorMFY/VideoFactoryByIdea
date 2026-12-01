@@ -1,0 +1,15 @@
+{
+ "video": "F:\\AgentWorkArea\\WorkBuddy\\CardStudio\\Log\\Circle37\\verify\\out\\_synthetic-cut.mp4",
+ "range": [
+  0.0,
+  8.0
+ ],
+ "cuts": [
+  {
+   "frame": 96,
+   "t": 4.0,
+   "strength": 33.7,
+   "type": "hard"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "source": "http://127.0.0.1:8791/src.mp4",
+ "kind": "direct",
+ "vid": "8980f29a",
+ "out": "Log\\Circle37\\fetch-test3\\src\\8980f29a\\src.mp4",
+ "bytes": 560946,
+ "duration_s": 15.1,
+ "fps": 30.0,
+ "width": 1280,
+ "height": 720,
+ "truncated_from_s": 120.1,
+ "max_secs": 15.0,
+ "quality_cap": 720,
+ "elapsed_s": 0.8,
+ "fetched_at": "2026-11-28 14:26:16"
+}

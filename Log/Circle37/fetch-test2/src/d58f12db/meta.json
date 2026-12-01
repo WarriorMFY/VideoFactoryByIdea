@@ -1,0 +1,16 @@
+{
+ "source": "https://www.bilibili.com/video/BV1ezx26pEs3/?spm_id_from=333.1007.tianma&vd_source=abc123",
+ "kind": "page",
+ "vid": "d58f12db",
+ "out": "Log\\Circle37\\fetch-test2\\src\\d58f12db\\src.mp4",
+ "bytes": 832033,
+ "duration_s": 20.1,
+ "fps": 30.0,
+ "width": 1280,
+ "height": 720,
+ "truncated_from_s": 756.23,
+ "max_secs": 20.0,
+ "quality_cap": 720,
+ "elapsed_s": 11.2,
+ "fetched_at": "2026-11-28 14:24:27"
+}

@@ -1,0 +1,16 @@
+{
+ "source": "https://www.bilibili.com/video/BV1ezx26pEs3",
+ "kind": "page",
+ "vid": "d58f12db",
+ "out": "Log\\Circle37\\fetch-test\\src\\d58f12db\\src.mp4",
+ "bytes": 6323831,
+ "duration_s": 120.1,
+ "fps": 30.0,
+ "width": 1280,
+ "height": 720,
+ "truncated_from_s": 756.23,
+ "max_secs": 120.0,
+ "quality_cap": 720,
+ "elapsed_s": 7.1,
+ "fetched_at": "2026-11-28 14:23:57"
+}

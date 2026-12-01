@@ -1,0 +1,83 @@
+{
+ "locator": {
+  "src": "F:\\AgentWorkArea\\WorkBuddy\\CardStudio\\Log\\Circle37\\verify\\out\\_synthetic-cut.mp4",
+  "fps": 24.0,
+  "src_size": "1056x608",
+  "t_in": 0.0,
+  "t_out": 4.0,
+  "frame_in": 0,
+  "frame_out": 95,
+  "frames": 96,
+  "duration_s": 4.0,
+  "cut_in_strength": 2.72,
+  "cut_out_strength": 33.7,
+  "cut_type": "连续 / 硬切",
+  "nearby_cuts": [
+   {
+    "frame": 96,
+    "t": 4.0,
+    "strength": 33.7,
+    "type": "hard"
+   }
+  ],
+  "locate_confidence": "low"
+ },
+ "pixel": {
+  "luma_mean": 62.99,
+  "luma_std": 42.25,
+  "luma_p05": 5.0,
+  "luma_p50": 59.6,
+  "luma_p95": 141.8,
+  "black_pct": 13.08,
+  "white_pct": 0.16,
+  "sat_mean": 0.257,
+  "warm_r_minus_b": -4.53,
+  "edge_mean": 7.51,
+  "edge_density_pct": 10.05
+ },
+ "motion": {
+  "diff_mean_median": 2.46,
+  "diff_mean_p90": 3.5,
+  "diff_mean_max": 5.41,
+  "diff_peak_median": 19.41,
+  "diff_peak_p90": 32.96,
+  "peak_over_mean": 7.88,
+  "global_shift_px": [
+   -1,
+   0
+  ],
+  "shift_per_sec_px": [
+   -0.25,
+   0.0
+  ],
+  "shift_abs_median_px": 0.0
+ },
+ "palette": [
+  {
+   "hex": "#1b1b20",
+   "pct": 59.1
+  },
+  {
+   "hex": "#55525e",
+   "pct": 29.5
+  },
+  {
+   "hex": "#383946",
+   "pct": 7.4
+  },
+  {
+   "hex": "#727489",
+   "pct": 4.0
+  }
+ ],
+ "description": {
+  "content": "",
+  "camera": "",
+  "material": "",
+  "color": "",
+  "repro_frame": "",
+  "repro_color": "",
+  "pitfalls": "",
+  "boundary_fix": ""
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "locator": {
+  "src": "F:\\AgentWorkArea\\WorkBuddy\\CardStudio\\Log\\Circle35\\i2v\\runs\\V10f-忐忑8s广播独立\\out.mp4",
+  "fps": 24.0,
+  "src_size": "1056x608",
+  "t_in": 1.0,
+  "t_out": 7.0,
+  "frame_in": 24,
+  "frame_out": 167,
+  "frames": 144,
+  "duration_s": 6.0,
+  "cut_in_strength": 2.17,
+  "cut_out_strength": 1.47,
+  "cut_type": "连续 / 连续",
+  "nearby_cuts": [],
+  "locate_confidence": "low"
+ },
+ "pixel": {
+  "luma_mean": 63.96,
+  "luma_std": 42.04,
+  "luma_p05": 5.4,
+  "luma_p50": 61.2,
+  "luma_p95": 141.1,
+  "black_pct": 12.52,
+  "white_pct": 0.16,
+  "sat_mean": 0.255,
+  "warm_r_minus_b": -4.83,
+  "edge_mean": 7.6,
+  "edge_density_pct": 9.99
+ },
+ "motion": {
+  "diff_mean_median": 2.13,
+  "diff_mean_p90": 3.42,
+  "diff_mean_max": 5.53,
+  "diff_peak_median": 18.58,
+  "diff_peak_p90": 31.47,
+  "peak_over_mean": 8.73,
+  "global_shift_px": [
+   -1,
+   0
+  ],
+  "shift_per_sec_px": [
+   -0.17,
+   0.0
+  ],
+  "shift_abs_median_px": 0.0
+ },
+ "palette": [
+  {
+   "hex": "#1b1b21",
+   "pct": 56.9
+  },
+  {
+   "hex": "#55535e",
+   "pct": 31.6
+  },
+  {
+   "hex": "#383946",
+   "pct": 6.9
+  },
+  {
+   "hex": "#707389",
+   "pct": 4.6
+  }
+ ],
+ "description": {
+  "content": "长征系列火箭发射控制中心前场中景。12–13 名灰连体工装工程师站立，统一仰视前方大屏；前排托下巴、抱胸、双手交握，全程无人说话，神情忐忑压抑。",
+  "camera": "机位锁死，仅轻微手持晃动与呼吸感，不切镜。中景群像，人物占画面下三分之一，大屏占上三分之二并完整可见。",
+  "material": "实拍风格的 AI 生成画面：冷白顶光 + 屏幕蓝光侧逆，皮肤质感过渡平滑，带胶片颗粒。",
+  "color": "低饱和冷调。luma_mean 63.96 / std 42.04 / 色温 R-B −4.83 / 饱和 0.255；主色 #181b21 占 56.9%，是暗部工装与阴影。",
+  "repro_frame": "首帧取 keyframes/01-紧张不安.png（1920×1088），输出 1056×608、24fps、192 帧 8.0s。人群 13 人、大屏居中、CNSA 徽标与国旗在左上。",
+  "repro_color": "降饱和至 70% → 对比 ×1.10 并抬黑 ×0.97+0.016 → 冷调 R×0.985 / B×1.028 → 亮度加权颗粒 σ0.028 → 径向暗角 1−0.20r^2.2。",
+  "pitfalls": "① 大屏倒计时会乱跳（27→21→20→29），不递减；② 开头 2.4s 广播会混入叙述旁白；③ 提示词写「推近/推轨」会把机位推成特写，只剩一人入画。",
+  "boundary_fix": "本片单镜到底无切点，1.000–7.000 是手定边界；要全段用 --in 0 --out 8。cut 强度 2.17/1.47 判「连续」，符合事实。"
+ }
+}

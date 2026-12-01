@@ -1,0 +1,76 @@
+{
+ "locator": {
+  "src": "F:\\AgentWorkArea\\WorkBuddy\\CardStudio\\Log\\Circle35\\i2v\\runs\\V10f-忐忑8s广播独立\\out.mp4",
+  "fps": 24.0,
+  "src_size": "1056x608",
+  "t_in": 1.0,
+  "t_out": 7.0,
+  "frame_in": 24,
+  "frame_out": 167,
+  "frames": 144,
+  "duration_s": 6.0,
+  "cut_in_strength": 2.17,
+  "cut_out_strength": 1.47,
+  "cut_type": "连续 / 连续",
+  "nearby_cuts": [],
+  "locate_confidence": "low"
+ },
+ "pixel": {
+  "luma_mean": 63.96,
+  "luma_std": 42.04,
+  "luma_p05": 5.4,
+  "luma_p50": 61.2,
+  "luma_p95": 141.1,
+  "black_pct": 12.52,
+  "white_pct": 0.16,
+  "sat_mean": 0.255,
+  "warm_r_minus_b": -4.83,
+  "edge_mean": 7.6,
+  "edge_density_pct": 9.99
+ },
+ "motion": {
+  "diff_mean_median": 2.13,
+  "diff_mean_p90": 3.42,
+  "diff_mean_max": 5.53,
+  "diff_peak_median": 18.58,
+  "diff_peak_p90": 31.47,
+  "peak_over_mean": 8.73,
+  "global_shift_px": [
+   -1,
+   0
+  ],
+  "shift_per_sec_px": [
+   -0.17,
+   0.0
+  ],
+  "shift_abs_median_px": 0.0
+ },
+ "palette": [
+  {
+   "hex": "#1b1b21",
+   "pct": 56.9
+  },
+  {
+   "hex": "#55535e",
+   "pct": 31.6
+  },
+  {
+   "hex": "#383946",
+   "pct": 6.9
+  },
+  {
+   "hex": "#707389",
+   "pct": 4.6
+  }
+ ],
+ "description": {
+  "content": "",
+  "camera": "",
+  "material": "",
+  "color": "",
+  "repro_frame": "",
+  "repro_color": "",
+  "pitfalls": "",
+  "boundary_fix": ""
+ }
+}
