@@ -1,0 +1,2 @@
+file 'd:/Data/QoderWorkArea/CardVideoMethod/Log/Circle36/v4-studyroom/sample-5s.mp4'
+file 'd:/Data/QoderWorkArea/CardVideoMethod/Log/Circle36/v4-studyroom/sample-5s-seg2.mp4'
