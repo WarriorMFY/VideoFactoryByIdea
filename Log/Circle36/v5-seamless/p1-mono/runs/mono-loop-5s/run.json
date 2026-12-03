@@ -1,0 +1,23 @@
+{
+  "id": "mono-loop-5s",
+  "channel": "wf-firstlast (vace-firstlast-24)",
+  "workflow_id": "1904136902449209346",
+  "task_id": "2128495427476213762",
+  "ts": "2026-12-03 23:0x",
+  "first": "p1-mono/anchor/frame0-nocup.png",
+  "last": "p1-mono/anchor/frame0-nocup.png",
+  "params": {"frames": 81, "width": 1056, "fps": 16, "note": "首帧=尾帧=同一去杯锚，10s曾试161帧被用户叫停改5s"},
+  "charged": 33.49,
+  "wall": "205s",
+  "remain": {"before": 12985.27, "after": 12951.78},
+  "file": "p1-mono/runs/mono-loop-5s/out.mp4",
+  "loop_metrics": {
+    "video": {"w": 1056, "h": 592, "frames": 81},
+    "adjacent": {"mean_of_means": 0.6707, "max_of_means": 1.95, "p95_of_means": 1.4054, "max_of_maxs": 145.0},
+    "seam_last_to_first": {"mean": 4.7077, "max": 104.0},
+    "verdict": {"seam_le_internal_max": false, "seam_le_p95": false}
+  },
+  "ssim": {"first_vs_last": 0.9215, "first_vs_anchor": 0.9358, "last_vs_anchor": 0.898},
+  "status": "ok",
+  "verdict": "首尾未闭环：拼接面帧差 mean 4.71 > 片内相邻 max 1.95（2.4倍），纯正序复制粘贴每5s会回跳；目视首末已很接近，差在发丝/肩线/窗纱光斑像素级漂移。需重抽采样或换法。"
+}

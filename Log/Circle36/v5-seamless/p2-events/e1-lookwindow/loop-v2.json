@@ -1,0 +1,21 @@
+{
+ "video": {
+  "w": 1056,
+  "h": 592,
+  "frames": 149
+ },
+ "adjacent": {
+  "mean_of_means": 1.5343,
+  "max_of_means": 4.3053,
+  "p95_of_means": 3.0138,
+  "max_of_maxs": 195.0
+ },
+ "seam_last_to_first": {
+  "mean": 3.0117,
+  "max": 86.0
+ },
+ "verdict": {
+  "seam_le_internal_max": true,
+  "seam_le_p95": true
+ }
+}

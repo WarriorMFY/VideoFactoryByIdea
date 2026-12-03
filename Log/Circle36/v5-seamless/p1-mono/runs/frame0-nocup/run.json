@@ -1,0 +1,18 @@
+{
+  "id": "frame0-nocup",
+  "group": "v5",
+  "ts": "2026-12-03 22:15:30",
+  "webapp": "2046794551444119554",
+  "params": {
+    "aspect_ratio": "16:9",
+    "resolution": "1k"
+  },
+  "prompt": "自习室临窗木质书桌，一名 20 岁左右的大学女生坐姿中近景，低头写横线笔记本，右手握铅笔正在纸上书写、左手轻压纸面；深棕长直发低马尾、脸颊两缕碎发、珍珠小发夹；浅杏色针织开衫、白色棉质内搭；桌面有摊开的奶黄封面书、小绿植、浅粉便签，桌面没有杯子；左侧虚化书架，右侧大窗纱帘半透、窗外绿植化成柔光斑；暖白奶油光，右侧柔和侧逆光勾边，低对比无硬阴影，浅景深柔和 bokeh，肤色粉润通透，轻胶片颗粒，安静甜美，16:9 横构图",
+  "prompt_sha1": "9be124ad2aff91caead4323a848dd67b64cd9b9b",
+  "task_id": "2128493338792517634",
+  "charged": 11.35,
+  "file": "F:\\AgentWorkArea\\WorkBuddy\\CardStudio\\Log\\Circle36\\v5-seamless\\runs\\frame0-nocup\\out.png",
+  "status": "ok",
+  "note": "验收v4构图后去杯重生成",
+  "wall": "84s"
+}
