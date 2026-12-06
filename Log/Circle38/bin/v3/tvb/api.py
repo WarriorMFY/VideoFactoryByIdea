@@ -351,7 +351,8 @@ class Handler(BaseHTTPRequestHandler):
         rel = f"clips/{node['id']}/mounted-{uuid.uuid4().hex[:6]}.{ext}"
         (C.DATA / rel).parent.mkdir(parents=True, exist_ok=True)
         (C.DATA / rel).write_bytes(raw)
-        STORE.append_keyframe(node, rel)  # 挂载 = 新关键帧追加进列表（仅根；无启用时自动启用）
+        STORE.append_keyframe(node, rel, {
+            "origin": "本地挂载（上传原文件）", "prompt": "", "refs": []})  # 挂载 = 新关键帧追加进列表（仅根；无启用时自动启用）
         return self._json({"ok": True, "assetImage": rel})
 
     def _api_align(self, body):

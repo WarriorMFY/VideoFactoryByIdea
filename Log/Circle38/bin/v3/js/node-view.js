@@ -129,7 +129,8 @@ function renderMaterials(n) {
     el.innerHTML = `
       <img src="/data/${m.file}" alt="素材帧 ${i}">
       <div class="mat-cap"><span>${i === 0 ? "关键帧 · 默认首帧" : `素材帧 ${i}`}</span>
-        <span class="mono">${m.source === "keyframe" ? "引用" : "图生图"}</span></div>`;
+        <span class="mat-detail" data-mat="${i}">详情</span></div>`;
+    bindDetail(el.querySelector(".mat-detail"), () => materialDetailRows(m));
     grid.appendChild(el);
   });
   $("#materials-count").textContent = mats.length
@@ -252,7 +253,9 @@ function renderClipsMaterials(n) {
         <input type="number" step="0.1" min="0" max="${n.duration}" value="${on ? c.end : ""}" placeholder="结束" data-k="end">
         <button class="btn" data-place>占位</button>
         ${on ? `<button class="btn ghost" data-clear title="清除占位：本段不进入节点序列">✕</button>` : ""}
+        <span class="mat-detail" data-clip="${i}">详情</span>
       </div>`;
+    bindDetail(el.querySelector(".mat-detail"), () => clipDetailRows(c));
     const video = el.querySelector("video");
     video.addEventListener("mouseenter", () => video.play().catch(() => {}));
     video.addEventListener("mouseleave", () => { video.pause(); video.currentTime = 0; });
@@ -291,6 +294,46 @@ function renderClipsMaterials(n) {
     });
     grid.appendChild(el);
   });
+}
+
+/* ── 详情悬浮（素材帧 / 素材视频段共用；行结构方便后续拓展） ── */
+function bindDetail(anchor, rowsFn) {
+  const box = $("#hover-detail");
+  anchor.addEventListener("mouseenter", () => {
+    const rows = rowsFn();
+    box.innerHTML = rows.map(([k, v]) =>
+      `<div class="hd-row"><div class="hd-label">${escapeHtml(k)}</div><div class="hd-value">${escapeHtml(v)}</div></div>`).join("");
+    box.classList.remove("hidden");
+    const r = anchor.getBoundingClientRect();
+    const bw = box.offsetWidth, bh = box.offsetHeight;
+    box.style.left = Math.max(8, Math.min(r.left + r.width / 2 - bw / 2, window.innerWidth - bw - 8)) + "px";
+    box.style.top = (r.top - bh - 8 >= 8
+      ? r.top - bh - 8
+      : Math.min(r.bottom + 8, window.innerHeight - bh - 8)) + "px";
+  });
+  anchor.addEventListener("mouseleave", () => box.classList.add("hidden"));
+}
+
+const MAT_SOURCE = {
+  keyframe: "引用 · 关键帧（素材帧集合第一帧）",
+  material: "图生图 · 素材帧",
+  align: "剪辑对齐（本地 ffmpeg）",
+};
+function materialDetailRows(m) {
+  return [
+    ["出处", m.origin || MAT_SOURCE[m.source] || m.source || "—"],
+    ["提示词", m.prompt || "—"],
+    ["本地地址", m.file ? "/data/" + m.file : "—"],
+    ["参考图地址", m.refs && m.refs.length ? m.refs.map((r) => "/data/" + r).join("\n") : "—"],
+  ];
+}
+function clipDetailRows(c) {
+  return [
+    ["出处", c.origin || "首尾帧视频"],
+    ["提示词", c.prompt || "—"],
+    ["本地地址", c.file ? "/data/" + c.file : "—"],
+    ["参考图地址", c.refs && c.refs.length ? c.refs.map((r) => "/data/" + r).join("\n") : "—"],
+  ];
 }
 
 function drawNodeFrame() {

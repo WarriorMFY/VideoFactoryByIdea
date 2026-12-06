@@ -151,14 +151,16 @@ class Store:
         kf = Store.active_keyframe(node)
         return Store.keyframe_materials(kf) if kf else []
 
-    def append_keyframe(self, node, rel):
-        """生成一个关键帧 = 向列表追加（不挤掉旧帧）；新帧初始素材帧集合 = [自己]；仅当当前无启用时自动启用。"""
+    def append_keyframe(self, node, rel, extra=None):
+        """生成一个关键帧 = 向列表追加（不挤掉旧帧）；新帧初始素材帧集合 = [自己]
+        （详情字段 origin/prompt/refs 随 extra 一并落盘）；仅当当前无启用时自动启用。"""
         with self.lock:
+            now = time.strftime("%Y-%m-%d %H:%M:%S")
+            first = {"file": rel, "source": "keyframe", "created": now}
+            if extra:
+                first.update(extra)
             kf = {"id": "kf" + uuid.uuid4().hex[:8], "file": rel,
-                  "created": time.strftime("%Y-%m-%d %H:%M:%S"),
-                  "materials": [{"file": rel, "source": "keyframe",
-                                 "created": time.strftime("%Y-%m-%d %H:%M:%S")}],
-                  "clips": []}
+                  "created": now, "materials": [first], "clips": []}
             node.setdefault("keyframes", []).append(kf)
             if not self.active_keyframe(node):
                 node["activeKeyframeId"] = kf["id"]
@@ -177,15 +179,19 @@ class Store:
             self.save_tree()
         return kf
 
-    def add_material(self, node, rel, job_id=None):
-        """素材帧追加（图生图一次一张）：追加进启用关键帧的素材帧集合。"""
+    def add_material(self, node, rel, job_id=None, extra=None):
+        """素材帧追加（图生图一次一张）：追加进启用关键帧的素材帧集合
+        （详情字段 origin/prompt/refs 随 extra 一并落盘）。"""
         with self.lock:
             kf = self.active_keyframe(node)
             if not kf:
                 raise RuntimeError("本节点尚无启用关键帧：素材帧必须归属于某个关键帧")
             mats = self.keyframe_materials(kf)
-            mats.append({"file": rel, "source": "material",
-                         "created": time.strftime("%Y-%m-%d %H:%M:%S"), "jobId": job_id})
+            rec = {"file": rel, "source": "material",
+                   "created": time.strftime("%Y-%m-%d %H:%M:%S"), "jobId": job_id}
+            if extra:
+                rec.update(extra)
+            mats.append(rec)
             kf["materials"] = mats
             self.save_tree()
 
@@ -205,7 +211,9 @@ class Store:
             if not kf:
                 raise RuntimeError("本节点尚无启用关键帧")
             kf["file"] = rel
-            kf["materials"] = [{"file": rel, "source": "keyframe",
+            kf["materials"] = [{"file": rel, "source": "align",
+                                "origin": "剪辑对齐（本地 ffmpeg · cover 裁切）",
+                                "prompt": "", "refs": [],
                                 "created": time.strftime("%Y-%m-%d %H:%M:%S")}]
             node["assetImage"] = rel
             self.save_tree()

@@ -144,7 +144,9 @@ def run_t2i(j):
     out_rel = f"clips/{node['id']}/keyframe-{j['id']}.png"
     charged, before, after, url, usage = _submit_and_wait(j, ch, overrides, out_rel)
     media.conform_to_spec(C.DATA / out_rel, _spec(tree)[1])  # 关键帧入库前对齐视频通道画幅准绳
-    STORE.append_keyframe(node, out_rel)  # 根：新关键帧追加进列表（不挤掉旧帧；无启用时自动启用）
+    # 详情字段随关键帧落盘：出处 / 生成提示词原封不动 / 参考图（引用不拷贝）
+    STORE.append_keyframe(node, out_rel, {
+        "origin": f"文生图（{ch['label']}）", "prompt": prompt, "refs": []})
     _finish(j, node, out_rel, charged, before, after, f"关键帧·文生图（{ch['label']}）")
 
 
@@ -192,9 +194,11 @@ def run_i2i(j):
     charged, before, after, url, usage = _submit_and_wait(j, ch, overrides, out_rel)
     media.conform_to_spec(C.DATA / out_rel, _spec(tree)[1])  # 入库前对齐画幅准绳（素材帧必须可喂视频通道）
     if mode == "keyframe":
-        STORE.append_keyframe(node, out_rel)  # 派生 = 新关键帧追加进列表（不挤掉旧帧；无启用时自动启用）
+        STORE.append_keyframe(node, out_rel, {
+            "origin": f"图生图·关键帧派生（{ch['label']}）", "prompt": prompt, "refs": [ref_rel]})
     else:
-        STORE.add_material(node, out_rel, j["id"])
+        STORE.add_material(node, out_rel, j["id"], {
+            "origin": f"图生图·素材帧（{ch['label']}）", "prompt": prompt, "refs": [ref_rel]})
     _finish(j, node, out_rel, charged, before, after, note)
 
 
@@ -247,6 +251,7 @@ def run_flf(j):
     STORE.add_clip(node, {
         "file": out_rel, "seconds": duration, "taskId": j["taskId"],
         "charged": charged, "jobId": j["id"], "refs": picked,
+        "origin": f"首尾帧视频（{ch['label']}）", "prompt": prompt,
         "start": start, "end": end,
     })
     pos = f"占位 {start:g}–{end:g}s" if start is not None else "未占位（序列已满，手动调整）"

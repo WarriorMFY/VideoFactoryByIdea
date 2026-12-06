@@ -74,14 +74,34 @@ body {
 .live-dot.off { background: var(--danger); box-shadow: 0 0 8px rgba(224,108,108,.7); }
 main { flex: 1; min-height: 0; }
 
-/* ═══ 全局视图 ═══ */
+/* ═══ 全局视图：左侧抽屉栏 + 树结构图 ═══ */
 #global-view { display: flex; }
 #tree-panel {
-  flex: 1.35; display: flex; flex-direction: column;
-  border-right: 1px solid var(--line); min-width: 0;
+  flex: 1; display: flex; flex-direction: column;
+  min-width: 0;
 }
-#global-right { flex: 1; display: flex; flex-direction: column; padding: 0 16px; min-width: 340px; overflow-y: auto; }
-#global-right > :last-child { margin-bottom: 16px; }
+
+/* 左缘抽屉把手栏（活动栏）：三个竖排把手，点击滑出/收起对应抽屉 */
+#drawer-bar {
+  width: 50px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 7px; border-right: 1px solid var(--line); overflow-y: auto;
+}
+.drawer-tab {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--dim); font-size: 11px; font-family: inherit; line-height: 1.4;
+  padding: 9px 0; cursor: pointer; text-align: center;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.drawer-tab:hover { border-color: #4a4a5e; color: var(--text); }
+.drawer-tab.on { border-color: var(--accent); color: var(--accent); background: rgba(106,166,255,.08); }
+
+/* 抽屉面板：同一时刻只展开一栏（内部结构与原控制室一致） */
+#drawer-panel {
+  width: min(540px, 46vw); flex-shrink: 0; overflow-y: auto;
+  border-right: 1px solid var(--line); display: flex; flex-direction: column;
+}
+.drawer-inner { display: flex; flex-direction: column; }
+.drawer-inner > :last-child { margin-bottom: 16px; }
 .panel-title {
   display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
   padding: 12px 16px 8px; font-size: 13px; font-weight: 600; color: var(--text);
@@ -160,7 +180,7 @@ main { flex: 1; min-height: 0; }
 #compose-result { font-size: 11px; color: var(--dim); word-break: break-all; }
 #compose-time { white-space: nowrap; }
 
-/* ═══ 全局控制室：通道配置 + 画幅准绳 ═══ */
+/* ═══ 通道配置 + 画幅准绳（抽屉内复用） ═══ */
 .room-title { font-size: 15px; }
 .chip.clickable { cursor: pointer; }
 .chip.clickable:hover { border-color: var(--accent, #6aa6ff); color: var(--text); }
@@ -275,6 +295,8 @@ main { flex: 1; min-height: 0; }
   font-size: 10px; color: var(--dim); background: var(--panel-2);
 }
 .mat-card.mat-key .mat-cap span:first-child { color: var(--accent); }
+.mat-detail { margin-left: auto; font-size: 10px; color: var(--accent); cursor: default; white-space: nowrap; }
+.mat-detail:hover { text-decoration: underline; }
 .mat-empty {
   font-size: 12px; color: var(--dim); border: 1px dashed var(--line);
   border-radius: 10px; padding: 14px 16px;
@@ -302,6 +324,8 @@ main { flex: 1; min-height: 0; }
   border-radius: 6px; padding: 3px 5px; font-size: 11px; font-family: inherit;
 }
 .clip-pos .btn { padding: 3px 8px; font-size: 11px; }
+.clip-pos .mat-detail { font-size: 10px; color: var(--accent); cursor: default; margin-left: auto; white-space: nowrap; }
+.clip-pos .mat-detail:hover { text-decoration: underline; }
 
 .frame-card {
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
@@ -461,3 +485,14 @@ main { flex: 1; min-height: 0; }
   padding: 9px 20px; border-radius: 99px; font-size: 13px; z-index: 90;
   box-shadow: 0 8px 30px rgba(0,0,0,.5); max-width: 80vw;
 }
+
+/* 素材帧/素材视频段 悬停详情浮层（只读，pointer-events 不拦截鼠标） */
+#hover-detail {
+  position: fixed; z-index: 80; width: min(440px, 82vw);
+  background: #101016; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.55); pointer-events: none;
+}
+#hover-detail .hd-row { display: flex; gap: 10px; font-size: 11px; line-height: 1.5; }
+#hover-detail .hd-label { flex: 0 0 62px; color: var(--dim); }
+#hover-detail .hd-value { flex: 1; color: var(--text); word-break: break-all; white-space: pre-line; }

@@ -1,0 +1,249 @@
+{
+ "trees": {
+  "n12": {
+   "picks": {
+    "t2i": {
+     "channelId": "t2i-rh-img-g2",
+     "resolution": "1k",
+     "aspect": "16:9"
+    },
+    "i2i": {
+     "channelId": "i2i-h3-image-edit",
+     "resolution": "2MP",
+     "aspect": "16:9"
+    },
+    "flf": {
+     "channelId": "flf-minimax-h3-fl2va",
+     "resolution": "768×416（固定）",
+     "aspect": "16:9",
+     "fps": "24"
+    }
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "n12",
+   "name": "自习室·根",
+   "parentId": null,
+   "rootId": "n12",
+   "duration": 25.0,
+   "slot": null,
+   "keyframeT": 12.5,
+   "assetImage": "clips/n12/aligned-e82781.png",
+   "firstFrame": null,
+   "lastFrame": null,
+   "keyframes": [
+    {
+     "id": "kf2af8cbc1",
+     "file": "clips/n12/aligned-e82781.png",
+     "created": "2026-12-07 00:18:55",
+     "materials": [],
+     "clips": [
+      {
+       "file": "clips/n12/flf-j0337478418.mp4",
+       "seconds": 5,
+       "taskId": "2129236330520207362",
+       "charged": 15.81,
+       "jobId": "j0337478418",
+       "start": 0.0,
+       "end": 5.0
+      },
+      {
+       "file": "clips/n12/flf-j0d1b558373.mp4",
+       "seconds": 10,
+       "taskId": "2129236945732325378",
+       "charged": 22.95,
+       "jobId": "j0d1b558373",
+       "start": 5.0,
+       "end": 15.0
+      },
+      {
+       "file": "clips/n12/flf-jaecac81caf.mp4",
+       "seconds": 10,
+       "taskId": "2129237701826924545",
+       "charged": 38.08,
+       "jobId": "jaecac81caf",
+       "start": 15.0,
+       "end": 25.0
+      }
+     ]
+    },
+    {
+     "id": "kfc069af2e",
+     "file": "clips/n12/mounted-3f6e24.png",
+     "created": "2026-12-07 00:20:00",
+     "materials": [
+      {
+       "file": "clips/n12/mounted-3f6e24.png",
+       "source": "keyframe",
+       "created": "2026-12-07 00:20:00"
+      }
+     ],
+     "clips": []
+    }
+   ],
+   "activeKeyframeId": "kf2af8cbc1"
+  },
+  {
+   "id": "n13",
+   "name": "写字·笔尖特写",
+   "parentId": "n12",
+   "rootId": "n12",
+   "duration": 5.0,
+   "slot": {
+    "start": 8.0,
+    "end": 13.0
+   },
+   "keyframeT": 2.5,
+   "assetImage": "clips/n13/keyframe-j4c27deaa79.png",
+   "firstFrame": null,
+   "lastFrame": null,
+   "keyframes": [
+    {
+     "id": "kfe9fe96dd",
+     "file": "clips/n13/keyframe-j4c27deaa79.png",
+     "created": "2026-12-07 00:18:55",
+     "materials": [
+      {
+       "file": "clips/n13/keyframe-j4c27deaa79.png",
+       "source": "keyframe",
+       "created": "2026-12-06 18:00:16"
+      },
+      {
+       "file": "clips/n13/material-j1aab33e05d.png",
+       "source": "material",
+       "created": "2026-12-06 18:27:11",
+       "jobId": "j1aab33e05d"
+      },
+      {
+       "file": "clips/n13/material-j041d16e918.png",
+       "source": "material",
+       "created": "2026-12-06 18:30:49",
+       "jobId": "j041d16e918"
+      }
+     ],
+     "clips": [
+      {
+       "file": "clips/n13/flf-jb029d2a6cf.mp4",
+       "seconds": 5,
+       "taskId": "2129524295964250113",
+       "charged": 18.53,
+       "jobId": "jb029d2a6cf",
+       "refs": [
+        "clips/n13/keyframe-j4c27deaa79.png",
+        "clips/n13/material-j1aab33e05d.png"
+       ],
+       "start": 0.0,
+       "end": 4.0
+      }
+     ]
+    }
+   ],
+   "activeKeyframeId": "kfe9fe96dd"
+  },
+  {
+   "id": "n18",
+   "name": "专注·脸部特写",
+   "parentId": "n12",
+   "rootId": "n12",
+   "duration": 5.0,
+   "slot": {
+    "start": 13.0,
+    "end": 18.0
+   },
+   "keyframeT": 2.5,
+   "assetImage": "clips/n18/keyframe-j75bca91960.png",
+   "firstFrame": null,
+   "lastFrame": null,
+   "keyframes": [
+    {
+     "id": "kf019aab59",
+     "file": "clips/n18/keyframe-j75bca91960.png",
+     "created": "2026-12-07 00:18:55",
+     "materials": [
+      {
+       "file": "clips/n18/keyframe-j75bca91960.png",
+       "source": "keyframe",
+       "created": "2026-12-06 21:21:55"
+      },
+      {
+       "file": "clips/n18/material-j276eeadb4a.png",
+       "source": "material",
+       "created": "2026-12-06 21:25:15",
+       "jobId": "j276eeadb4a"
+      },
+      {
+       "file": "clips/n18/material-jb359f9c272.png",
+       "source": "material",
+       "created": "2026-12-06 21:28:25",
+       "jobId": "jb359f9c272"
+      }
+     ],
+     "clips": [
+      {
+       "file": "clips/n18/flf-j5da24ff753.mp4",
+       "seconds": 5,
+       "taskId": "2129568925879590913",
+       "charged": 19.21,
+       "jobId": "j5da24ff753",
+       "refs": [
+        "clips/n18/keyframe-j75bca91960.png",
+        "clips/n18/material-j276eeadb4a.png"
+       ],
+       "start": 0.0,
+       "end": 5.0
+      }
+     ]
+    }
+   ],
+   "activeKeyframeId": "kf019aab59"
+  },
+  {
+   "id": "n19",
+   "name": "望窗外·侧脸",
+   "parentId": "n12",
+   "rootId": "n12",
+   "duration": 5.0,
+   "slot": {
+    "start": 18.0,
+    "end": 23.0
+   },
+   "keyframeT": 2.5,
+   "assetImage": "clips/n19/keyframe-j9d1102cb38.png",
+   "firstFrame": null,
+   "lastFrame": null,
+   "keyframes": [
+    {
+     "id": "kfb94a6f33",
+     "file": "clips/n19/keyframe-j9d1102cb38.png",
+     "created": "2026-12-07 00:18:55",
+     "materials": [
+      {
+       "file": "clips/n19/keyframe-j9d1102cb38.png",
+       "source": "keyframe",
+       "created": "2026-12-06 23:55:18"
+      }
+     ],
+     "clips": [
+      {
+       "file": "clips/n19/flf-j777dbb2598.mp4",
+       "seconds": 5,
+       "taskId": "2129574303530975234",
+       "charged": 16.83,
+       "jobId": "j777dbb2598",
+       "refs": [
+        "clips/n19/keyframe-jaf1ab2e053.png",
+        "clips/n19/material-j7ed5b25736.png"
+       ],
+       "start": 0.0,
+       "end": 5.0
+      }
+     ]
+    }
+   ],
+   "activeKeyframeId": "kfb94a6f33"
+  }
+ ],
+ "seq": 20
+}

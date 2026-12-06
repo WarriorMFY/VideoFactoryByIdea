@@ -1,8 +1,8 @@
-/* global-room —— 全局控制室：合成徽标、通道配置（三栏位）与画幅准绳 */
+/* global-room —— 全局页左侧抽屉栏（合成播放/通道配置/全局约束）+ 通道配置三栏位与画幅准绳、合成徽标 */
 "use strict";
 
 import {
-  $, state, api, toast, getNode, currentTree, syncFromServer,
+  $, $$, state, api, toast, getNode, currentTree, syncFromServer,
   KINDS, CH_LABEL, escapeHtml, channelsOf, channelById, optionKey, paramLabel, treePickChannel,
 } from "./core.js";
 
@@ -114,4 +114,23 @@ async function savePickBody(body) {
 }
 
 /* 供 main 绑定事件；通道配置卡在每次渲染时自行绑定 */
-export function initGlobalRoom() {}
+export function initGlobalRoom() {
+  // 左侧抽屉栏：点把手展开对应抽屉，再点同一把手收起（同一时刻只展开一栏）
+  const tabs = $$("#drawer-bar .drawer-tab");
+  const panel = $("#drawer-panel");
+  const inners = {
+    compose: $("#drawer-compose"),
+    channels: $("#drawer-channels"),
+    params: $("#drawer-params"),
+  };
+  const sync = () => {
+    tabs.forEach((b) => b.classList.toggle("on", b.dataset.drawer === state.drawer));
+    panel.classList.toggle("hidden", !state.drawer);
+    for (const [k, el] of Object.entries(inners)) el?.classList.toggle("hidden", k !== state.drawer);
+  };
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    state.drawer = state.drawer === b.dataset.drawer ? "" : b.dataset.drawer;
+    sync();
+  }));
+  sync();
+}

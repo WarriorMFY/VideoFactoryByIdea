@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314141a'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%236aa6ff'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23e5b55c'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%2346c98b'/%3E%3Cpath d='M13 15 L20 10 M13 17 L20 22' stroke='%23888899' stroke-width='1.6'/%3E%3C/svg%3E">
 <title>TVB · treeVideoBuilder v3 · 树型结构工艺法</title>
-<link rel="stylesheet" href="style.css?v=54" />
+<link rel="stylesheet" href="style.css?v=56" />
 </head>
 <body>
 <div id="app">
@@ -25,8 +25,60 @@
     </div>
   </header>
 
-  <!-- ═══════ 全局页面：树结构图 + 全局控制室 ═══════ -->
+  <!-- ═══════ 全局页面：左侧抽屉栏（合成播放/通道配置/全局约束）+ 树结构图 ═══════ -->
   <main id="global-view">
+    <aside id="drawer-bar">
+      <button class="drawer-tab" data-drawer="compose" title="合成播放">▶<br>合成<br>播放</button>
+      <button class="drawer-tab" data-drawer="channels" title="通道配置">⚙<br>通道<br>配置</button>
+      <button class="drawer-tab" data-drawer="params" title="全局约束">🎯<br>全局<br>约束</button>
+    </aside>
+
+    <aside id="drawer-panel" class="hidden">
+      <!-- 抽屉 1：合成播放（内部 = 原合成播放口，不变） -->
+      <div class="drawer-inner" id="drawer-compose">
+        <div class="panel-title room-title">
+          <span>🎛 合成播放</span>
+          <span class="tree-badge" id="compose-tree-name">—</span>
+        </div>
+        <div class="panel-title small"><span>合成播放口（DFS 递归）</span><span class="hint">节点有子节点 → 子序列按插槽覆盖父序列；无子节点 → 整段播放（逐层递归）</span></div>
+        <div id="compose-player">
+          <canvas id="compose-canvas" width="768" height="416"></canvas>
+          <video id="final-video" class="hidden" controls></video>
+          <div id="compose-now" class="now-label">—</div>
+          <div id="compose-controls">
+            <button class="btn icon" id="btn-compose-play">▶</button>
+            <div id="compose-track">
+              <div id="compose-progress"></div>
+              <div id="compose-segments"></div>
+            </div>
+            <span id="compose-time" class="mono">0.0 / 0.0s</span>
+          </div>
+          <div id="compose-legend">段条颜色 = 节点（共 0 段）· 子序列按插槽覆盖父序列 · ▶ 有成片播成片，未合成播预演</div>
+          <div id="compose-actions">
+            <button class="btn primary" id="btn-compose">⚡ 合成导出（DFS 根序列 + 子插槽融合）</button>
+            <span class="mono" id="compose-result"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 抽屉 2：通道配置（内部 = 原三栏位，不变） -->
+      <div class="drawer-inner hidden" id="drawer-channels">
+        <div class="panel-title room-title"><span>⚙ 通道配置</span></div>
+        <div class="panel-title small"><span>通道配置（三栏位 · channels.json 注册表驱动）</span><span class="hint" id="chpick-hint">每栏选通道与参数 · 分辨率/比例以首尾帧视频栏为准绳</span></div>
+        <div class="gr-section" id="gr-channels"></div>
+      </div>
+
+      <!-- 抽屉 3：全局约束（内部 = 原画幅准绳，不变） -->
+      <div class="drawer-inner hidden" id="drawer-params">
+        <div class="panel-title room-title"><span>🎯 全局约束</span></div>
+        <div class="panel-title small"><span>画幅准绳（全局唯一约束）</span></div>
+        <div class="gr-section" id="gr-params">
+          <div class="gp-canon mono" id="gp-canon">—</div>
+          <div class="drawer-note" id="gr-params-note"></div>
+        </div>
+      </div>
+    </aside>
+
     <section id="tree-panel">
       <div class="panel-title">
         <span>树结构图</span>
@@ -42,42 +94,6 @@
         <button class="btn" id="btn-add-child" disabled>＋ 在此节点开插槽</button>
         <button class="btn" id="btn-open-node" disabled>进入单节点页面 →</button>
         <button class="btn danger" id="btn-del-node" disabled>🗑 删除节点</button>
-      </div>
-    </section>
-
-    <section id="global-right">
-      <div class="panel-title room-title">
-        <span>🎛 全局控制室</span>
-        <span class="tree-badge" id="compose-tree-name">—</span>
-      </div>
-
-      <div class="panel-title small"><span>合成播放口（DFS 递归）</span><span class="hint">节点有子节点 → 子序列按插槽覆盖父序列；无子节点 → 整段播放（逐层递归）</span></div>
-      <div id="compose-player">
-        <canvas id="compose-canvas" width="768" height="416"></canvas>
-        <video id="final-video" class="hidden" controls></video>
-        <div id="compose-now" class="now-label">—</div>
-        <div id="compose-controls">
-          <button class="btn icon" id="btn-compose-play">▶</button>
-          <div id="compose-track">
-            <div id="compose-progress"></div>
-            <div id="compose-segments"></div>
-          </div>
-          <span id="compose-time" class="mono">0.0 / 0.0s</span>
-        </div>
-        <div id="compose-legend">段条颜色 = 节点（共 0 段）· 子序列按插槽覆盖父序列 · ▶ 有成片播成片，未合成播预演</div>
-        <div id="compose-actions">
-          <button class="btn primary" id="btn-compose">⚡ 合成导出（DFS 根序列 + 子插槽融合）</button>
-          <span class="mono" id="compose-result"></span>
-        </div>
-      </div>
-
-      <div class="panel-title small"><span>通道配置（三栏位 · channels.json 注册表驱动）</span><span class="hint" id="chpick-hint">每栏选通道与参数 · 分辨率/比例以首尾帧视频栏为准绳</span></div>
-      <div class="gr-section" id="gr-channels"></div>
-
-      <div class="panel-title small"><span>画幅准绳（全局唯一约束）</span></div>
-      <div class="gr-section" id="gr-params">
-        <div class="gp-canon mono" id="gp-canon">—</div>
-        <div class="drawer-note" id="gr-params-note"></div>
       </div>
     </section>
   </main>
@@ -249,6 +265,8 @@
 
 <div id="toast" class="hidden"></div>
 <div id="lightbox" class="hidden"><img id="lightbox-img" alt="预览大图"></div>
-<script type="module" src="js/main.js?v=55"></script>
+<!-- 素材帧/素材视频段 悬停详情浮层（内容由 data 行渲染，方便后续拓展） -->
+<div id="hover-detail" class="hidden"></div>
+<script type="module" src="js/main.js?v=57"></script>
 </body>
 </html>

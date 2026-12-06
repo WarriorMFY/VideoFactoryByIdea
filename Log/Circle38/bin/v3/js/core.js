@@ -22,6 +22,7 @@ export const state = {
   refPick: {},         // nodeId -> 视频参考图选中索引（素材帧集合下标，默认 [0] / [0,1]）
   kfPending: [],       // 关键帧生成中的界面态条目 [{nodeId, ids}]（不落盘；刷新后由任务完成自然出现在列表）
   kfCollapsed: false,  // 左侧关键帧列表是否收起（只露展开按钮；内存态）
+  drawer: "compose",  // 全局页左侧抽屉："compose" | "channels" | "params"，"" = 全部收起（内存态）
   final: null,
   canvas: [768, 416],
   composeBusy: false,
