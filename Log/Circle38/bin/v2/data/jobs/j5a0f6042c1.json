@@ -1,0 +1,48 @@
+{
+ "id": "j5a0f6042c1",
+ "nodeId": "n2",
+ "kind": "flf",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129122463660072961",
+ "charged": 19.21,
+ "file": "clips/n2/flf-j5a0f6042c1.mp4",
+ "createdAt": "2026-12-05 15:55:19",
+ "meta": {
+  "duration": 5,
+  "prompt": "保持与首帧完全同一机位与构图，固定镜头。安静日系自习室内景，午后窗光，黑发女生坐在窗边木质书桌前用钢笔写字，笔尖在纸面轻微停顿后继续书写，发丝与纸张有细微自然摆动，光影稳定。",
+  "remainBefore": 11859.22,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2086547118222827522,
+   "nodeInfoList": [
+    {
+     "nodeId": "4",
+     "fieldName": "image",
+     "fieldValue": "api/69f263ffe9c3d71ac5217041872681f062641d9f0d3c66aad4c4969890ca11db.png"
+    },
+    {
+     "nodeId": "6",
+     "fieldName": "image",
+     "fieldValue": "api/bc23235427be533dc676e15e7ce8cf9cd1bd46608b606e574e632f4b9ddfebf1.png"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "duration_seconds",
+     "fieldValue": "5"
+    },
+    {
+     "nodeId": "8",
+     "fieldName": "prompt",
+     "fieldValue": "保持与首帧完全同一机位与构图，固定镜头。安静日系自习室内景，午后窗光，黑发女生坐在窗边木质书桌前用钢笔写字，笔尖在纸面轻微停顿后继续书写，发丝与纸张有细微自然摆动，光影稳定。"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "j9d1102cb38",
+ "nodeId": "n19",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129605093019045889",
+ "charged": 19.04,
+ "file": "clips/n19/keyframe-j9d1102cb38.png",
+ "createdAt": "2026-12-06 23:53:12",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "keyframe",
+  "prompt": "与参考图保持风格一致，镜头切到人物侧脸特写，望向窗外的目光柔和，面部轮廓清晰",
+  "refImage": "clips/n12/aligned-e82781.png",
+  "remainBefore": 11192.59,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "与参考图保持风格一致，镜头切到人物侧脸特写，望向窗外的目光柔和，面部轮廓清晰"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

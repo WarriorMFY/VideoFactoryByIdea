@@ -1,0 +1,51 @@
+{
+ "id": "jbbe5638a4e",
+ "nodeId": "n19",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129570816390811650",
+ "charged": 23.12,
+ "file": "clips/n19/keyframe-jbbe5638a4e.png",
+ "createdAt": "2026-12-06 21:37:01",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "keyframe",
+  "prompt": "保持与参考图相同的中景景别与构图范围：黑发女生坐在窗边木质书桌前，侧脸朝右侧窗户方向望去，安静的神情，白衬衫深蓝背心红领结装束不变，自习室午后窗光不变",
+  "refImage": "clips/n12/aligned-e82781.png",
+  "remainBefore": 11270.96,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "保持与参考图相同的中景景别与构图范围：黑发女生坐在窗边木质书桌前，侧脸朝右侧窗户方向望去，安静的神情，白衬衫深蓝背心红领结装束不变，自习室午后窗光不变"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

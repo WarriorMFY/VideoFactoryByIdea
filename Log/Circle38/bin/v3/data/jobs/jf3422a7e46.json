@@ -1,0 +1,51 @@
+{
+ "id": "jf3422a7e46",
+ "nodeId": "n13",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129517954633781249",
+ "charged": 15.13,
+ "file": "clips/n13/material-jf3422a7e46.png",
+ "createdAt": "2026-12-06 18:06:58",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "material",
+  "prompt": null,
+  "refImage": "clips/n13/keyframe-j4c27deaa79.png",
+  "remainBefore": 11440.28,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/8ed15b02ee1377bac67177155f1daaaae4b9483e5734fe25cf9e4391f459f292.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "c8a46d15b0c9696fba34e923bb98cb7fd261c5ba65043e576aa8cf2b884a7f5a.jpg"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

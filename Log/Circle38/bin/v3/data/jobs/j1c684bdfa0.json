@@ -1,0 +1,48 @@
+{
+ "id": "j1c684bdfa0",
+ "nodeId": "n1",
+ "kind": "flf",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129115017705119745",
+ "charged": 30.26,
+ "file": "clips/n1/flf-j1c684bdfa0.mp4",
+ "createdAt": "2026-12-05 15:25:48",
+ "meta": {
+  "duration": 10,
+  "prompt": null,
+  "remainBefore": 11942.01,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2086547118222827522,
+   "nodeInfoList": [
+    {
+     "nodeId": "4",
+     "fieldName": "image",
+     "fieldValue": "api/22960419ed9a89fe0a5ae70e9050e387e2820cf592192141fb62b23318ee5d10.png"
+    },
+    {
+     "nodeId": "6",
+     "fieldName": "image",
+     "fieldValue": "api/22960419ed9a89fe0a5ae70e9050e387e2820cf592192141fb62b23318ee5d10.png"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "duration_seconds",
+     "fieldValue": "10"
+    },
+    {
+     "nodeId": "8",
+     "fieldName": "prompt",
+     "fieldValue": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。"
+    }
+   ]
+  }
+ }
+}

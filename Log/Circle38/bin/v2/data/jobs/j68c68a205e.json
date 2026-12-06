@@ -1,0 +1,36 @@
+{
+ "id": "j68c68a205e",
+ "nodeId": "n1",
+ "kind": "t2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129114723411779586",
+ "charged": 11.08,
+ "file": "clips/n1/anchor-j68c68a205e.png",
+ "createdAt": "2026-12-05 15:24:40",
+ "meta": {
+  "remainBefore": 11953.09,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2046794551444119554,
+   "nodeInfoList": [
+    {
+     "nodeId": "18",
+     "fieldName": "aspectRatio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "18",
+     "fieldName": "resolution",
+     "fieldValue": "1k"
+    },
+    {
+     "nodeId": "18",
+     "fieldName": "prompt",
+     "fieldValue": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。"
+    }
+   ]
+  }
+ }
+}

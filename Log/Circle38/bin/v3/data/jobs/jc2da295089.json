@@ -1,0 +1,39 @@
+{
+ "id": "jc2da295089",
+ "nodeId": "n12",
+ "kind": "t2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129235654184501249",
+ "charged": 11.35,
+ "file": "clips/n12/anchor-jc2da295089.png",
+ "createdAt": "2026-12-05 23:25:11",
+ "meta": {
+  "est": 15.0,
+  "channelId": "t2i-rh-img-g2",
+  "prompt": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。",
+  "remainBefore": 11840.01,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2046794551444119554,
+   "nodeInfoList": [
+    {
+     "nodeId": "18",
+     "fieldName": "aspectRatio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "18",
+     "fieldName": "resolution",
+     "fieldValue": "1k"
+    },
+    {
+     "nodeId": "18",
+     "fieldName": "prompt",
+     "fieldValue": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。"
+    }
+   ]
+  }
+ }
+}

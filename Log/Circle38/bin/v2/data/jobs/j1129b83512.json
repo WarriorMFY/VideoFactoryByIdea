@@ -1,0 +1,16 @@
+{
+ "id": "j1129b83512",
+ "nodeId": "n2",
+ "kind": "flf",
+ "status": "FAILED",
+ "progress": 0,
+ "error": "ffmpeg 失败: 102 / 63.  1.102\r\n  libavdevice    63.  1.102 / 63.  1.102\r\n  libavfilter    12.  1.102 / 12.  1.102\r\n  libswscale     10.  1.102 / 10.  1.102\r\n  libswresample   7.  1.102 /  7.  1.102\r\n[mov,mp4,m4a,3gp,3g2,mj2 @ 00000148566bde80] Format mov,mp4,m4a,3gp,3g2,mj2 detected only with low score of 1, misdetection possible!\r\n[mov,mp4,m4a,3gp,3g2,mj2 @ 00000148566bde80] moov atom not found\r\n[in#0 @ 0000014856654240] Impossible to open 'F:/AgentWorkArea/WorkBuddy/CardStudio/Log/Circle38/bin/v",
+ "taskId": null,
+ "charged": null,
+ "file": null,
+ "createdAt": "2026-12-05 15:54:31",
+ "meta": {
+  "duration": 5,
+  "prompt": "保持与首帧完全同一机位与构图，固定镜头。安静日系自习室内景，午后窗光，黑发女生坐在窗边木质书桌前用钢笔写字，笔尖在纸面轻微停顿后继续书写，发丝与纸张有细微自然摆动，光影稳定。"
+ }
+}

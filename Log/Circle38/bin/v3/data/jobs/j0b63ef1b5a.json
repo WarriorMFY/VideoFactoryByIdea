@@ -1,0 +1,51 @@
+{
+ "id": "j0b63ef1b5a",
+ "nodeId": "n13",
+ "kind": "i2i",
+ "status": "FAILED",
+ "progress": 0,
+ "error": "无结果: {'taskId': '2129513495547568129', 'status': 'SUCCESS', 'errorCode': '', 'errorMessage': '', 'results': [], 'clientId': '', 'promptTips': '', 'failedReason': {}, 'usage': {'consumeMoney': None, 'consumeCoins': None, 'taskCostTime': '53', 'thirdPartyConsumeMoney': None, 'settleMode': 'POINT', 'charged",
+ "taskId": "2129513495547568129",
+ "charged": null,
+ "file": null,
+ "createdAt": "2026-12-06 17:49:15",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "keyframe",
+  "prompt": "极近景特写镜头：画面聚焦黑发女生手中的钢笔笔尖正在纸上书写，笔尖与纸面墨迹清晰锐利，浅景深背景虚化，午后窗光，安静日系自习室，16:9 横构图",
+  "refImage": "clips/n12/aligned-e82781.png",
+  "remainBefore": 11502.67,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "c8a46d15b0c9696fba34e923bb98cb7fd261c5ba65043e576aa8cf2b884a7f5a.jpg"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "极近景特写镜头：画面聚焦黑发女生手中的钢笔笔尖正在纸上书写，笔尖与纸面墨迹清晰锐利，浅景深背景虚化，午后窗光，安静日系自习室，16:9 横构图"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

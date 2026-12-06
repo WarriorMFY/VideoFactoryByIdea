@@ -1,0 +1,126 @@
+{
+ "budget": 500.0,
+ "spent": 217.42,
+ "entries": [
+  {
+   "ts": "2026-12-05 15:25:22",
+   "jobId": "j68c68a205e",
+   "nodeId": "n1",
+   "kind": "t2i",
+   "taskId": "2129114723411779586",
+   "charged": 11.08,
+   "remainBefore": 11953.09,
+   "remainAfter": 11942.01,
+   "file": "clips/n1/anchor-j68c68a205e.png",
+   "note": "锚帧（文生图 1k 最低档）"
+  },
+  {
+   "ts": "2026-12-05 15:28:56",
+   "jobId": "j1c684bdfa0",
+   "nodeId": "n1",
+   "kind": "flf",
+   "taskId": "2129115017705119745",
+   "charged": 30.26,
+   "remainBefore": 11942.01,
+   "remainAfter": 11911.75,
+   "file": "clips/n1/flf-j1c684bdfa0.mp4",
+   "note": "首尾帧段 10s（根·自环同锚）"
+  },
+  {
+   "ts": "2026-12-05 15:29:17",
+   "jobId": "j1a897e9937",
+   "nodeId": "n1",
+   "kind": "flf",
+   "taskId": "2129115018325884929",
+   "charged": 33.15,
+   "remainBefore": 11942.01,
+   "remainAfter": 11878.6,
+   "file": "clips/n1/flf-j1a897e9937.mp4",
+   "note": "首尾帧段 10s（根·自环同锚）"
+  },
+  {
+   "ts": "2026-12-05 15:31:01",
+   "jobId": "j413cfa98f3",
+   "nodeId": "n1",
+   "kind": "flf",
+   "taskId": "2129115800936861698",
+   "charged": 19.38,
+   "remainBefore": 11911.75,
+   "remainAfter": 11859.22,
+   "file": "clips/n1/flf-j413cfa98f3.mp4",
+   "note": "首尾帧段 5s（根·自环同锚）"
+  },
+  {
+   "ts": "2026-12-05 15:57:30",
+   "jobId": "j5a0f6042c1",
+   "nodeId": "n2",
+   "kind": "flf",
+   "taskId": "2129122463660072961",
+   "charged": 19.21,
+   "remainBefore": 11859.22,
+   "remainAfter": 11840.01,
+   "file": "clips/n2/flf-j5a0f6042c1.mp4",
+   "note": "首尾帧段 5s（子·父插槽抽帧）"
+  },
+  {
+   "ts": "2026-12-05 23:26:04",
+   "jobId": "jc2da295089",
+   "nodeId": "n12",
+   "kind": "t2i",
+   "taskId": "2129235654184501249",
+   "charged": 11.35,
+   "remainBefore": 11840.01,
+   "remainAfter": 11828.66,
+   "file": "clips/n12/anchor-jc2da295089.png",
+   "note": "锚帧·文生图（全能图片G-2.0 · 文生图（低价渠道版））"
+  },
+  {
+   "ts": "2026-12-05 23:29:36",
+   "jobId": "j0337478418",
+   "nodeId": "n12",
+   "kind": "flf",
+   "taskId": "2129236330520207362",
+   "charged": 15.81,
+   "remainBefore": 11828.66,
+   "remainAfter": 11812.85,
+   "file": "clips/n12/flf-j0337478418.mp4",
+   "note": "首尾帧段 5s（根·自环同锚）"
+  },
+  {
+   "ts": "2026-12-05 23:32:44",
+   "jobId": "j0d1b558373",
+   "nodeId": "n12",
+   "kind": "flf",
+   "taskId": "2129236945732325378",
+   "charged": 22.95,
+   "remainBefore": 11812.85,
+   "remainAfter": 11789.9,
+   "file": "clips/n12/flf-j0d1b558373.mp4",
+   "note": "首尾帧段 10s（根·自环同锚）"
+  },
+  {
+   "ts": "2026-12-05 23:37:06",
+   "jobId": "jaecac81caf",
+   "nodeId": "n12",
+   "kind": "flf",
+   "taskId": "2129237701826924545",
+   "charged": 38.08,
+   "remainBefore": 11789.9,
+   "remainAfter": 11751.82,
+   "file": "clips/n12/flf-jaecac81caf.mp4",
+   "note": "首尾帧段 10s（根·自环同锚）"
+  },
+  {
+   "ts": "2026-12-05 23:41:01",
+   "jobId": "j576d993178",
+   "nodeId": "n13",
+   "kind": "flf",
+   "taskId": "2129239198904045570",
+   "charged": 16.15,
+   "remainBefore": 11751.82,
+   "remainAfter": 11735.67,
+   "file": "clips/n13/flf-j576d993178.mp4",
+   "note": "首尾帧段 5s（子·父插槽抽帧）"
+  }
+ ]
+}

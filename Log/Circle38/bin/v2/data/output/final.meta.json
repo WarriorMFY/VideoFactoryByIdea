@@ -1,0 +1,12 @@
+{
+ "treeId": "n12",
+ "created": "2026-12-05 23:57:19",
+ "seams": [
+  {
+   "node": "n13",
+   "seamIn": 8.0,
+   "seamOut": 13.0,
+   "blend": 0
+  }
+ ]
+}

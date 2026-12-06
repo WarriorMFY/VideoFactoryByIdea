@@ -1,0 +1,54 @@
+{
+ "id": "jb029d2a6cf",
+ "nodeId": "n13",
+ "kind": "flf",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129524295964250113",
+ "charged": 18.53,
+ "file": "clips/n13/flf-jb029d2a6cf.mp4",
+ "createdAt": "2026-12-06 18:32:09",
+ "meta": {
+  "duration": 5,
+  "channelId": "flf-minimax-h3-fl2va",
+  "prompt": null,
+  "est": 50.0,
+  "refs": [
+   0,
+   1
+  ],
+  "remainBefore": 11371.77,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2086547118222827522,
+   "nodeInfoList": [
+    {
+     "nodeId": "4",
+     "fieldName": "image",
+     "fieldValue": "api/8ed15b02ee1377bac67177155f1daaaae4b9483e5734fe25cf9e4391f459f292.png"
+    },
+    {
+     "nodeId": "6",
+     "fieldName": "image",
+     "fieldValue": "api/31330a3f32037f9815da53936a4efa68f58c6d7f2a62148f4161c5fc8ed69f85.png"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "duration_seconds",
+     "fieldValue": "5"
+    },
+    {
+     "nodeId": "8",
+     "fieldName": "prompt",
+     "fieldValue": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。"
+    }
+   ]
+  }
+ }
+}

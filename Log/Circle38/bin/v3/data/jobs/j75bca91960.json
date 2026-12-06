@@ -1,0 +1,51 @@
+{
+ "id": "j75bca91960",
+ "nodeId": "n18",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129566347687067649",
+ "charged": 26.01,
+ "file": "clips/n18/keyframe-j75bca91960.png",
+ "createdAt": "2026-12-06 21:19:15",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "keyframe",
+  "prompt": "镜头切换到女孩脸部特写：脸部近景占画面主要区域，低头专注的神情，眼神落在纸面，白衬衫红领结装束不变，自习室窗光不变",
+  "refImage": "clips/n12/aligned-e82781.png",
+  "remainBefore": 11353.24,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/8668a9800c9cfc0e32aaded4fdc28de5cf218774a6d684eda9c16cd6ceca659c.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "镜头切换到女孩脸部特写：脸部近景占画面主要区域，低头专注的神情，眼神落在纸面，白衬衫红领结装束不变，自习室窗光不变"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

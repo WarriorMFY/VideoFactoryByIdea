@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVB · treeVideoBuilder v2</title>
+<link rel="stylesheet" href="style.css?v=23">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════ 顶部栏 ═══════ -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🌳</span>
+      <span class="title">树型结构工艺法 · TVB</span>
+      <span class="ver">v2 · LIVE 真实通道</span>
+    </div>
+    <div class="topbar-right" id="live-bar">
+      <span class="live-dot" id="live-dot"></span>
+      <span class="mono" id="live-balance">余额 —</span>
+      <span class="mono" id="live-spent">已花 — / 500</span>
+      <button class="btn danger" id="btn-stop">■ 紧急停止</button>
+    </div>
+  </header>
+
+  <!-- ═══════ 全局页面 ═══════ -->
+  <main id="global-view">
+    <section id="tree-panel">
+      <div class="panel-title">
+        <span>树结构图</span>
+        <span class="hint">根节点在左 · 向右布局 · 双击节点进入单节点页面</span>
+      </div>
+      <div id="tree-wrap">
+        <svg id="tree-edges"></svg>
+        <div id="tree-nodes"></div>
+        <div id="tree-empty" class="hidden">树是空的 —— 点击「＋ 新建根节点」开始</div>
+      </div>
+      <div id="tree-actions">
+        <button class="btn primary" id="btn-add-root">＋ 新建根节点</button>
+        <button class="btn" id="btn-add-child" disabled>＋ 在此节点开插槽</button>
+        <button class="btn" id="btn-open-node" disabled>进入单节点页面 →</button>
+        <button class="btn danger" id="btn-del-node" disabled>🗑 删除节点</button>
+      </div>
+    </section>
+
+    <section id="global-right">
+      <div class="panel-title room-title">
+        <span>🎛 全局控制室</span>
+        <span class="tree-badge" id="compose-tree-name">—</span>
+        <span class="hint">按「一棵树」独立 · 跟随当前选中节点自动更新</span>
+      </div>
+      <div class="panel-title small"><span>合成播放口</span><span class="hint">深度优先合成：节点有子节点则按插槽与子序列融合，否则直接播放（递归）</span></div>
+      <div id="compose-player">
+        <canvas id="compose-canvas" width="768" height="431"></canvas>
+        <div id="compose-now" class="now-label">—</div>
+        <div id="compose-controls">
+          <button class="btn icon" id="btn-compose-play">▶</button>
+          <div id="compose-track">
+            <div id="compose-progress"></div>
+            <div id="compose-segments"></div>
+          </div>
+          <span id="compose-time" class="mono">0.0 / 0.0s</span>
+        </div>
+        <div id="compose-legend">段条颜色 = 节点；子序列覆盖父序列对应插槽区段 · ▶ 有成片播成片，未合成播预演</div>
+        <video id="final-video" class="hidden" controls></video>
+        <div id="compose-actions">
+          <button class="btn primary" id="btn-compose">⚡ 合成导出（根序列 + 子插槽融合）</button>
+          <span class="mono" id="compose-result"></span>
+        </div>
+      </div>
+
+      <div class="panel-title small"><span>通道配置（三栏位 · 由 channels.json 注册表驱动）</span><span class="hint" id="chpick-hint">每栏选通道与参数，两参数/三参数按通道能力展示</span></div>
+      <div class="gr-section" id="gr-channels"></div>
+
+      <div class="panel-title small"><span>全局参数</span><span class="hint" id="gr-unify-state">—</span><span class="gr-save-state" id="gr-save-state"></span></div>
+      <div class="gr-section" id="gr-params">
+        <div class="gp-canon mono" id="gp-canon">—</div>
+        <label class="field">全局提示词（所有通道统一带入）
+          <textarea id="gp-prompt" rows="3"></textarea>
+        </label>
+        <div class="drawer-note"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════ 单节点页面 ═══════ -->
+  <main id="node-view" class="hidden">
+    <div id="node-header">
+      <button class="btn ghost" id="btn-back">← 返回全局页面</button>
+      <div id="node-title-wrap">
+        <img id="node-title-thumb" alt="">
+        <div>
+          <div id="node-title">—</div>
+          <div id="node-sub" class="mono">—</div>
+        </div>
+      </div>
+      <div id="node-meta" class="mono"></div>
+      <button class="btn danger" id="btn-node-del">🗑 删除本节点</button>
+    </div>
+    <nav id="node-tabs">
+      <button class="tab active" data-tab="frames">1 · 帧</button>
+      <button class="tab" data-tab="video">2 · 视频</button>
+    </nav>
+
+    <!-- Tab 1 · 帧：第一排 关键帧 + 生成通道；第二排 素材帧集合（关键帧=集合第一帧，其余由自身关键帧图生图生成） -->
+    <div id="tab-frames" class="tab-body">
+      <div class="panel-title small"><span>关键帧与生成通道</span><span class="hint">根节点：文生图 / 本地挂载；非根节点：图生图（参考父节点关键帧）。参数为全局通道配置的只读值</span></div>
+      <div id="frames-row1">
+        <div class="frame-card big keyframe-card" id="card-keyframe">
+          <div class="frame-card-title">关键帧 <span class="badge">节点图标 · 素材帧集合第一帧</span></div>
+          <div class="kf-stage"><img id="img-keyframe" alt="关键帧"></div>
+          <div class="kf-meta mono" id="kf-meta">—</div>
+        </div>
+        <div id="gen-channels"></div>
+      </div>
+      <div class="panel-title small"><span>素材帧集合</span><span class="hint">关键帧 = 集合第一帧（同一文件引用，不复制）· 其余素材帧全部由自身关键帧作为参考图走图生图生成（一次一张）· 视频参考图只从这里选</span></div>
+      <div id="frames-materials">
+        <div id="materials-grid"></div>
+        <div id="materials-actions">
+          <button class="btn primary" id="btn-add-material">＋ 生成素材帧（参考自身关键帧）</button>
+          <span class="mono" id="materials-count">—</span>
+          <div class="ch-progress"><div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2 · 视频 -->
+    <div id="tab-video" class="tab-body hidden">
+      <div id="node-player">
+        <canvas id="node-canvas" width="768" height="431"></canvas>
+        <video id="node-video" class="hidden" controls></video>
+        <div id="node-clip-list"></div>
+        <div id="node-controls">
+          <button class="btn icon" id="btn-node-play">▶</button>
+          <div id="node-track"><div id="node-progress"></div></div>
+          <span id="node-time" class="mono">0.0 / 0.0s</span>
+        </div>
+      </div>
+      <div class="panel-title small"><span>本节点视频序列</span></div>
+      <div id="node-slot-info" class="mono"></div>
+      <div class="panel-title small"><span>通道</span><span class="hint">首尾帧视频通道：参数为全局通道配置的只读值 · 参考图只从本节点素材帧集合选（张数由通道槽位决定）</span></div>
+      <div id="video-channel-cards"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════ 弹窗：开插槽 ═══════ -->
+<div class="modal-mask hidden" id="mask-add"></div>
+<div class="modal hidden" id="modal-add">
+  <div class="modal-head">
+    <span>＋ 在父序列中开插槽</span>
+    <button class="btn ghost" id="btn-close-add">✕</button>
+  </div>
+  <div class="modal-body">
+    <div id="add-parent-info" class="mono"></div>
+    <label class="field">插槽起点（秒）
+      <input type="number" id="slot-start" min="0" step="0.1" value="2">
+    </label>
+    <label class="field">插槽终点（秒）
+      <input type="number" id="slot-end" min="0" step="0.1" value="5">
+    </label>
+    <div id="slot-hint" class="drawer-note"></div>
+    <div id="slot-preview">
+      <div class="frame-card small"><div class="frame-card-title">插槽起点画面（父序列语义位置）</div><img id="slot-first-img" alt=""></div>
+      <div class="frame-card small"><div class="frame-card-title">插槽终点画面（父序列语义位置）</div><img id="slot-last-img" alt=""></div>
+    </div>
+    <label class="field">节点名称
+      <input type="text" id="add-name" placeholder="例如：托腮发呆">
+    </label>
+    <label class="field">生成通道（按节点身份自动过滤）
+      <select id="add-channel"></select>
+    </label>
+    <div class="modal-actions">
+      <button class="btn" id="btn-cancel-add">取消</button>
+      <button class="btn primary" id="btn-confirm-add">创建子节点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 弹窗：新建根节点（命名） ═══════ -->
+<div class="modal-mask hidden" id="mask-root"></div>
+<div class="modal small hidden" id="modal-root">
+  <div class="modal-head">
+    <span>＋ 新建根节点（新一棵树）</span>
+    <button class="btn ghost" id="btn-close-root">✕</button>
+  </div>
+  <div class="modal-body">
+    <label class="field">根节点名称
+      <input type="text" id="root-name" placeholder="例如：写字循环 · 根">
+    </label>
+    <label class="field">根序列时长（秒）
+      <input type="number" id="root-duration" value="25" min="5" max="300" step="5">
+    </label>
+    <div class="drawer-note">每一棵树的根节点都具有独立的一套「全局参数」与「合成播放口」，切换选中节点时自动跟随所在树。根序列由首尾帧通道逐段生成（每段 5/10s），参考图从根节点素材帧集合选（默认首/尾各一；只选 1 张 = 自环同锚）。</div>
+    <div class="modal-actions">
+      <button class="btn" id="btn-cancel-root">取消</button>
+      <button class="btn primary" id="btn-confirm-root">创建根节点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 弹窗：删除节点（二次确认） ═══════ -->
+<div class="modal-mask hidden" id="mask-del"></div>
+<div class="modal small hidden" id="modal-del">
+  <div class="modal-head">
+    <span>⚠️ 删除节点 · 二次确认</span>
+    <button class="btn ghost" id="btn-close-del">✕</button>
+  </div>
+  <div class="modal-body">
+    <div id="del-info" class="drawer-note err" style="color:#e08a8a;border-color:#5a2a2a"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btn-cancel-del">取消</button>
+      <button class="btn danger solid" id="btn-confirm-del">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script src="app.js?v=23"></script>
+</body>
+</html>

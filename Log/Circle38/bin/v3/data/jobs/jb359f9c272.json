@@ -1,0 +1,51 @@
+{
+ "id": "jb359f9c272",
+ "nodeId": "n18",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129568173748609025",
+ "charged": 18.87,
+ "file": "clips/n18/material-jb359f9c272.png",
+ "createdAt": "2026-12-06 21:26:31",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "material",
+  "prompt": null,
+  "refImage": "clips/n18/keyframe-j75bca91960.png",
+  "remainBefore": 11309.04,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/01c8095b2fd84342124cca5f2d5e70cc3485f11bd22e26ae05238c9775e1b6c5.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/01c8095b2fd84342124cca5f2d5e70cc3485f11bd22e26ae05238c9775e1b6c5.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "保持参考图的构图、景别、人物、服装与光线不变，仅做同一画面内极轻微的自然连续变化（如笔尖位置微移、墨迹反光），不改变景别，不改变服装，不改变场景。"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

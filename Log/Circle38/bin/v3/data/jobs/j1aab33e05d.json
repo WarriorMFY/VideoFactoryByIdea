@@ -1,0 +1,51 @@
+{
+ "id": "j1aab33e05d",
+ "nodeId": "n13",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129522609791131650",
+ "charged": 16.83,
+ "file": "clips/n13/material-j1aab33e05d.png",
+ "createdAt": "2026-12-06 18:25:28",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "material",
+  "prompt": "笔尖微微右移继续书写，墨迹未干有反光，保持极近景特写、人物与服装不变",
+  "refImage": "clips/n13/keyframe-j4c27deaa79.png",
+  "remainBefore": 11405.94,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/8ed15b02ee1377bac67177155f1daaaae4b9483e5734fe25cf9e4391f459f292.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/8ed15b02ee1377bac67177155f1daaaae4b9483e5734fe25cf9e4391f459f292.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "笔尖微微右移继续书写，墨迹未干有反光，保持极近景特写、人物与服装不变"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

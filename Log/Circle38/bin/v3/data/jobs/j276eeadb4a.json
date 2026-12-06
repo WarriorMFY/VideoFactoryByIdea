@@ -1,0 +1,51 @@
+{
+ "id": "j276eeadb4a",
+ "nodeId": "n18",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129567367389478913",
+ "charged": 18.19,
+ "file": "clips/n18/material-j276eeadb4a.png",
+ "createdAt": "2026-12-06 21:23:17",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "material",
+  "prompt": "保持脸部特写构图与景别，女孩眼睑轻抬、眼神更专注，发丝与窗光极轻微变动",
+  "refImage": "clips/n18/keyframe-j75bca91960.png",
+  "remainBefore": 11327.23,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/01c8095b2fd84342124cca5f2d5e70cc3485f11bd22e26ae05238c9775e1b6c5.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/01c8095b2fd84342124cca5f2d5e70cc3485f11bd22e26ae05238c9775e1b6c5.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "保持脸部特写构图与景别，女孩眼睑轻抬、眼神更专注，发丝与窗光极轻微变动"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

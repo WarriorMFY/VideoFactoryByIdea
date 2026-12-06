@@ -1,0 +1,129 @@
+{
+ "version": 3,
+ "updated": "2026-12-06",
+ "note": "TVB v3 通道注册表：生成通道（t2i/i2i/flf）与剪辑通道（align）同一注册文件管理的唯一来源（改完重启 server.py 生效）。每个生成通道的 resolutions/aspects/fps 为其 webapp 真实支持项（nodeInfo 实测枚举 + 库中实跑记录）；图片通道不写 fps 字段（无帧率参数），固定输出的通道标固定值。剪辑通道为本地 ffmpeg 处理（type=local，零积分，无 webappId）。webappId 为空 = 预留未绑定。refSlots 为视频通道参考图槽位（参考图只从节点自身素材帧集合选，张数 ≤ 槽位数）。seamProfile 为通道首/尾帧锚定能力画像（0-255 灰阶均值，全分辨率实测），用于通道选型。params 内顺序即界面顺序。",
+ "params": ["resolution", "aspect", "fps"],
+ "paramLabels": {"resolution": "分辨率", "aspect": "比例", "fps": "帧率"},
+ "paramOptionKeys": {"resolution": "resolutions", "aspect": "aspects", "fps": "fps"},
+ "channels": [
+  {
+   "id": "t2i-rh-img-g2",
+   "kind": "t2i",
+   "label": "全能图片G-2.0 · 文生图（低价渠道版）",
+   "webappId": "2046794551444119554",
+   "status": "live",
+   "est": 15,
+   "resolutions": ["1k", "2k", "4k"],
+   "aspects": ["16:9", "9:16", "4:3", "3:4", "1:1", "3:2", "2:3", "5:4", "4:5", "21:9", "empty"],
+   "note": "nodeInfo：18:resolution LIST [1k,2k,4k] 默认 1k；18:aspectRatio LIST 11 档默认 empty（empty=通道自定比例）。实测 1k+16:9→1056×592、1k+3:4→880×1184。静止图像无帧率参数。实扣 10.6–12.1/张。",
+   "api": {
+    "resolution": "18:resolution",
+    "aspect": "18:aspectRatio",
+    "prompt": "18:prompt"
+   },
+   "valueMap": {
+    "resolution": {"1k": "1k", "2k": "2k", "4k": "4k"}
+   }
+  },
+  {
+   "id": "i2i-h3-image-edit",
+   "kind": "i2i",
+   "label": "H3 Image edit",
+   "webappId": "2120361697063030785",
+   "status": "live",
+   "est": 25,
+   "resolutions": ["2MP"],
+   "aspects": ["16:9", "9:16", "4:3", "3:4", "1:1", "3:2", "2:3", "21:9"],
+   "note": "库中真实通道「图像编辑+换装+换姿势 MiniMaxH3 Image edit」。45:image 图1 / 66:image 图2 / 43:value 提示词 / 68:aspect_ratio 8 档（API 值带描述后缀，见 valueMap）/ 68:megapixels FLOAT 0.1–16（实测 2MP→16:9 1920×1088）。实扣 12.75（82s）–24.14（144s）。v3 i2i 运行器已实现双模式：keyframe=以父节点关键帧为参考图生成子关键帧；material=以自身关键帧为参考图生成素材帧（一次一张，逐张追加进素材帧集合）。注意：aspect_ratio 传简写（如 16:9）会 SUCCESS 但无输出且照扣费，必须走 valueMap 映射。",
+   "api": {
+    "first": "45:image",
+    "last": "66:image",
+    "prompt": "43:value",
+    "aspect": "68:aspect_ratio",
+    "resolution": "68:megapixels"
+   },
+   "valueMap": {
+    "resolution": {"2MP": "2"},
+    "aspect": {
+     "1:1": "1:1 (Square)",
+     "2:3": "2:3 (Portrait Photo)",
+     "3:2": "3:2 (Photo)",
+     "3:4": "3:4 (Portrait Standard)",
+     "4:3": "4:3 (Standard)",
+     "9:16": "9:16 (Portrait Widescreen)",
+     "16:9": "16:9 (Widescreen)",
+     "21:9": "21:9 (Ultrawide)"
+    }
+   }
+  },
+  {
+   "id": "i2i-flux3-kontext",
+   "kind": "i2i",
+   "label": "Flux 3 Kontext",
+   "webappId": "2114585366186516481",
+   "status": "live",
+   "est": 25,
+   "resolutions": ["约2MP（随比例）"],
+   "aspects": ["16:9", "9:16", "4:3", "3:4", "1:1", "3:2", "2:3", "21:9"],
+   "note": "库中真实通道「Flux3图像编辑」。30/31/71 三图位（图1/2/3）/ 36:prompt / 72:value 出图数默认 2 / 34:aspect_ratio 8 档（API 值带描述后缀，见 valueMap）。按次出 2 张 ≈16.66–22.95；16:9→1920×1088、3:4→1248×1664（约 2MP，无分辨率参数）。v3 i2i 运行器已实现双模式（图1 = 参考图：关键帧=父关键帧 / 素材帧=自身关键帧）。",
+   "api": {
+    "first": "30:image",
+    "last": "31:image",
+    "prompt": "36:prompt",
+    "aspect": "34:aspect_ratio"
+   },
+   "valueMap": {
+    "aspect": {
+     "1:1": "1:1 (Square)",
+     "2:3": "2:3 (Portrait Photo)",
+     "3:2": "3:2 (Photo)",
+     "3:4": "3:4 (Portrait Standard)",
+     "4:3": "4:3 (Standard)",
+     "9:16": "9:16 (Portrait Widescreen)",
+     "16:9": "16:9 (Widescreen)",
+     "21:9": "21:9 (Ultrawide)"
+    }
+   }
+  },
+  {
+   "id": "flf-minimax-h3-fl2va",
+   "kind": "flf",
+   "label": "MiniMax H3 FL2VA · 首尾帧生视频（优化版）",
+   "webappId": "2086547118222827522",
+   "status": "live",
+   "est5": 50,
+   "est10": 105,
+   "refSlots": ["first", "last"],
+   "resolutions": ["768×416（固定）"],
+   "aspects": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16", "auto"],
+   "fps": ["24"],
+   "note": "nodeInfo：7:aspect_ratio LIST [auto,21:9,16:9,4:3,1:1,3:4,9:16] 默认 auto；7:duration_seconds FLOAT 4–15 步长 0.1；输出固定 768×416 / 24fps / 带 AAC 音轨，无分辨率与帧率参数。实扣 16.66–43.52 按跑时浮动。参考图只从本节点素材帧集合选：槽位 [first,last]，选 1 张=自环同锚（尾帧同首帧），选 2 张=首/尾各一；参考张数不得超过槽位数。",
+   "api": {
+    "aspect": "7:aspect_ratio",
+    "duration": "7:duration_seconds",
+    "prompt": "8:prompt",
+    "first": "4:image",
+    "last": "6:image"
+   },
+   "seamProfile": {
+    "level": "semantic",
+    "firstResid": 12.6,
+    "lastResid": 12.0,
+    "samples": "FL2VA 首/尾 12.6/12.0；另一 720p 通道自环 3.2/5.0；同通道首≠尾 5.9/15.5（尾锚定天然弱于首帧）",
+    "note": "首尾帧是语义锚点（人/构图/光/姿态/动作相位），不是像素模板；无缝按语义级连贯验收，不做像素相等幻想，不做后期掩盖。"
+   },
+   "valueMap": {}
+  },
+  {
+   "id": "align-global",
+   "kind": "align",
+   "type": "local",
+   "label": "剪辑 · 全局对齐（本地 ffmpeg · 零积分）",
+   "status": "live",
+   "est": 0,
+   "resolutions": ["768×416", "1056×592"],
+   "aspects": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+   "note": "本地剪辑通道：不调用 RunningHub（零积分）。把节点当前关键帧按目标分辨率/比例 cover 对齐（等比放大后居中裁切）落盘为新图并设为关键帧，素材帧集合随之重置为 [新关键帧]；两选项默认取视频通道（flf）全局值。768×416 = 视频通道固定输出（全局画幅准绳），1056×592 = 合成画布规格。"
+  }
+ ]
+}

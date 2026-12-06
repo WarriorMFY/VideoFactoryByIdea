@@ -1,0 +1,54 @@
+{
+ "id": "j777dbb2598",
+ "nodeId": "n19",
+ "kind": "flf",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129574303530975234",
+ "charged": 16.83,
+ "file": "clips/n19/flf-j777dbb2598.mp4",
+ "createdAt": "2026-12-06 21:50:50",
+ "meta": {
+  "duration": 5,
+  "channelId": "flf-minimax-h3-fl2va",
+  "prompt": "女生侧脸安静望向窗外，呼吸与发丝轻微晃动，窗光在脸颊上缓缓流动，镜头固定不动",
+  "est": 50.0,
+  "refs": [
+   0,
+   1
+  ],
+  "remainBefore": 11209.42,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2086547118222827522,
+   "nodeInfoList": [
+    {
+     "nodeId": "4",
+     "fieldName": "image",
+     "fieldValue": "api/ab90e722644051405a3c88bf682315a05b0d26887c3ccc5447d3604ea51812fc.png"
+    },
+    {
+     "nodeId": "6",
+     "fieldName": "image",
+     "fieldValue": "api/33526c98e1acf1513e49b8ecc34a4ba9cc3873a52d32f1308d1686f4413f54e4.png"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9"
+    },
+    {
+     "nodeId": "7",
+     "fieldName": "duration_seconds",
+     "fieldValue": "5"
+    },
+    {
+     "nodeId": "8",
+     "fieldName": "prompt",
+     "fieldValue": "女生侧脸安静望向窗外，呼吸与发丝轻微晃动，窗光在脸颊上缓缓流动，镜头固定不动"
+    }
+   ]
+  }
+ }
+}

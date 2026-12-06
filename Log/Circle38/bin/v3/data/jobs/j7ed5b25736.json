@@ -1,0 +1,51 @@
+{
+ "id": "j7ed5b25736",
+ "nodeId": "n19",
+ "kind": "i2i",
+ "status": "SUCCESS",
+ "progress": 100,
+ "error": null,
+ "taskId": "2129573710028562434",
+ "charged": 12.41,
+ "file": "clips/n19/material-j7ed5b25736.png",
+ "createdAt": "2026-12-06 21:48:30",
+ "meta": {
+  "est": 25.0,
+  "channelId": "i2i-h3-image-edit",
+  "mode": "material",
+  "prompt": "保持侧脸望窗外的构图与景别，窗光在脸颊上轻微流动，发丝极轻微晃动，其余不变",
+  "refImage": "clips/n19/keyframe-jaf1ab2e053.png",
+  "remainBefore": 11221.83,
+  "payload": {
+   "apiKey": "***",
+   "webappId": 2120361697063030785,
+   "nodeInfoList": [
+    {
+     "nodeId": "45",
+     "fieldName": "image",
+     "fieldValue": "api/ab90e722644051405a3c88bf682315a05b0d26887c3ccc5447d3604ea51812fc.png"
+    },
+    {
+     "nodeId": "66",
+     "fieldName": "image",
+     "fieldValue": "api/ab90e722644051405a3c88bf682315a05b0d26887c3ccc5447d3604ea51812fc.png"
+    },
+    {
+     "nodeId": "43",
+     "fieldName": "value",
+     "fieldValue": "保持侧脸望窗外的构图与景别，窗光在脸颊上轻微流动，发丝极轻微晃动，其余不变"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "aspect_ratio",
+     "fieldValue": "16:9 (Widescreen)"
+    },
+    {
+     "nodeId": "68",
+     "fieldName": "megapixels",
+     "fieldValue": "2"
+    }
+   ]
+  }
+ }
+}

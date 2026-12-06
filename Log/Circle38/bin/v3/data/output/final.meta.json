@@ -1,0 +1,33 @@
+{
+ "treeId": "n12",
+ "created": "2026-12-06 21:53:09",
+ "seams": [
+  {
+   "node": "n13",
+   "name": "写字·笔尖特写",
+   "seamIn": 8.0,
+   "seamOut": 13.0,
+   "absIn": 8.0,
+   "absOut": 13.0
+  },
+  {
+   "node": "n18",
+   "name": "专注·脸部特写",
+   "seamIn": 13.0,
+   "seamOut": 18.0,
+   "absIn": 13.0,
+   "absOut": 18.0
+  },
+  {
+   "node": "n19",
+   "name": "望窗外·侧脸",
+   "seamIn": 18.0,
+   "seamOut": 23.0,
+   "absIn": 18.0,
+   "absOut": 23.0
+  }
+ ],
+ "engine": "dfs",
+ "nodes": 4,
+ "duration": 25.0
+}
