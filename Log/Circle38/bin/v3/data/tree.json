@@ -19,6 +19,20 @@
      "fps": "24"
     }
    }
+  },
+  "n20": {
+   "picks": {
+    "t2i": {
+     "channelId": "t2i-rh-img-g2",
+     "resolution": "1k",
+     "aspect": "16:9"
+    },
+    "i2i": {
+     "channelId": "i2i-h3-image-edit",
+     "resolution": "2MP",
+     "aspect": "16:9"
+    }
+   }
   }
  },
  "nodes": [
@@ -75,6 +89,64 @@
        "origin": "首尾帧视频（MiniMax H3 FL2VA · 首尾帧生视频（优化版））",
        "prompt": "固定镜头，机位全程锁死，无推拉、摇移、旋转、变焦与镜头震动，画面构图与人物比例全程不变。安静日系自习室内景，午后窗光，一位黑发女生坐在窗边木质书桌前低头用钢笔写字。光影稳定，纸张与笔迹清晰。",
        "refs": []
+      },
+      {
+       "file": "clips/n12/loop-844b2f.mp4",
+       "seconds": 10.03,
+       "charged": 0.0,
+       "origin": "剪辑·自环拓展（段1 区间 0–5s × 2 · 区间裁切 5s + 帧级复制）",
+       "prompt": "",
+       "refs": [],
+       "srcFile": "clips/n12/flf-j0337478418.mp4",
+       "srcIndex": 0,
+       "factor": 2,
+       "srcRange": [
+        0.0,
+        5.0
+       ],
+       "selfLoop": {
+        "mean": 0.546,
+        "max": 5,
+        "over20": 0.0,
+        "frames": 120,
+        "w": 64,
+        "h": 36,
+        "range": [
+         0.0,
+         5.0
+        ]
+       },
+       "start": null,
+       "end": null
+      },
+      {
+       "file": "clips/n12/loop-34fdb6.mp4",
+       "seconds": 20.03,
+       "charged": 0.0,
+       "origin": "剪辑·自环拓展（段3 区间 0–10s × 2 · 区间裁切 10s + 帧级复制）",
+       "prompt": "",
+       "refs": [],
+       "srcFile": "clips/n12/flf-jaecac81caf.mp4",
+       "srcIndex": 2,
+       "factor": 2,
+       "srcRange": [
+        0.0,
+        10.0
+       ],
+       "selfLoop": {
+        "mean": 0.645,
+        "max": 8,
+        "over20": 0.0,
+        "frames": 240,
+        "w": 64,
+        "h": 36,
+        "range": [
+         0.0,
+         10.0
+        ]
+       },
+       "start": null,
+       "end": null
       }
      ]
     },
@@ -296,7 +368,78 @@
     }
    ],
    "activeKeyframeId": "kfb94a6f33"
+  },
+  {
+   "id": "n20",
+   "name": "p1-mono-30min-v1",
+   "parentId": null,
+   "rootId": "n20",
+   "duration": 1800.0,
+   "slot": null,
+   "keyframeT": 900.0,
+   "assetImage": "clips/n20/keyframe-f0.png",
+   "keyframes": [
+    {
+     "id": "kfb3c634c2",
+     "file": "clips/n20/keyframe-f0.png",
+     "created": "2026-12-07 22:09:29",
+     "materials": [
+      {
+       "file": "clips/n20/keyframe-f0.png",
+       "source": "keyframe",
+       "created": "2026-12-07 22:09:29",
+       "origin": "本地挂载 · 视频第一帧（t=0）",
+       "prompt": "",
+       "refs": []
+      }
+     ],
+     "clips": [
+      {
+       "file": "clips/n20/p1-mono-30min-v1.mp4",
+       "seconds": 1800.0,
+       "charged": 0.0,
+       "origin": "本地挂载素材视频（整段 · p1-mono-30min-v1.mp4）",
+       "prompt": "",
+       "refs": [],
+       "start": 0.0,
+       "end": 1800.0
+      }
+     ],
+     "audios": [
+      {
+       "file": "clips/n20/mounted-audio-3127ab.mp3",
+       "seconds": 1800.0,
+       "start": null,
+       "end": null,
+       "origin": "本地挂载音轨（本地路径 · p1-mono-30min-lofi.mp3）",
+       "prompt": "",
+       "refs": []
+      },
+      {
+       "file": "clips/n20/mounted-audio-8e8e42.mp3",
+       "seconds": 1800.0,
+       "start": 0.0,
+       "end": 1800.0,
+       "origin": "本地挂载音轨（本地路径 · p1mono-chapter-by-lamplight-30min.mp3）",
+       "prompt": "",
+       "refs": []
+      },
+      {
+       "file": "clips/n20/mounted-audio-188b79.mp3",
+       "seconds": 1800.0,
+       "start": null,
+       "end": null,
+       "origin": "本地挂载音轨（本地路径 · p1mono-graphite-in-the-quiet-30min.mp3）",
+       "prompt": "",
+       "refs": []
+      }
+     ]
+    }
+   ],
+   "activeKeyframeId": "kfb3c634c2",
+   "firstFrame": null,
+   "lastFrame": null
   }
  ],
- "seq": 20
+ "seq": 21
 }

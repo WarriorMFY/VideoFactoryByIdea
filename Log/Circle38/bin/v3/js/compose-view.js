@@ -127,7 +127,7 @@ export function applyFinalState() {
   $("#btn-compose-play").textContent = v.paused ? "▶" : "⏸";
   const n = (f.seams || []).length;
   $("#compose-now").textContent = `成片 · ${v.currentTime.toFixed(2)}s（真视频）`;
-  $("#compose-result").textContent = `✓ ${f.file} · ${n ? `DFS 合成 ${n} 处插槽融合` : "纯根序列"} · ${f.nodes ? f.nodes + " 节点" : ""}${f.created ? " · " + f.created : ""}`;
+ $("#compose-result").textContent = `✓ ${f.file} · ${n ? `DFS 合成 ${n} 处插槽融合` : "纯根序列"} · ${f.nodes ? f.nodes + " 节点" : ""}${f.audio ? " · 含音轨" : " · 无音轨"}${f.mode === "direct" ? " · 直通复制" : ""}${f.created ? " · " + f.created : ""}`;
 }
 
 export function toggleComposePlay() {
@@ -177,7 +177,7 @@ async function composeNow() {
   applyFinalState();
   $("#final-video").play().catch(() => {});
   const seams = r.seams || [];
-  $("#compose-result").textContent = `✓ ${r.file} · ${seams.length ? `DFS 合成 ${seams.length} 处插槽融合` : "纯根序列"}`;
+  $("#compose-result").textContent = `✓ ${r.file} · ${seams.length ? `DFS 合成 ${seams.length} 处插槽融合` : "纯根序列"}${r.audio ? " · 含音轨" : " · 无音轨"}${r.mode === "direct" ? " · 直通复制" : ""}`;
   if (seams.length) {
     try {
       const times = seams.flatMap((s) => [s.absIn ?? s.seamIn, s.absOut ?? s.seamOut]).slice(0, 40);

@@ -1,14 +1,14 @@
 /* node-view —— 单节点页面：帧页（关键帧 + 素材帧集合 + 生成通道）+ 视频页（序列 + 首尾帧通道） */
 "use strict";
 
-import { $, $$, state, api, toast, escapeHtml, getNode, isRoot, bindFrameMeta, bus, backToGlobal, syncFromServer } from "./core.js";
+import { $, $$, state, api, toast, escapeHtml, getNode, isRoot, bindFrameMeta, bus, backToGlobal, syncFromServer, channelsOf } from "./core.js";
 import { renderGenChannels, renderVideoChannel, fillKeyframeModal } from "./channel-cards.js";
 import { drawScene } from "./scene.js";
 
 export function renderNodePage() {
   const n = getNode(state.selectedId);
   if (!n) return;
-  if (!["frames", "video"].includes(state.nodeTab)) state.nodeTab = "frames";
+  if (!["frames", "video", "audio"].includes(state.nodeTab)) state.nodeTab = "frames";
   const [cw, chh] = state.canvas || [768, 416];
 
   const thumb = $("#node-title-thumb");
@@ -24,11 +24,12 @@ export function renderNodePage() {
     ` ｜ ${n.assetImage ? "✅ 已绑定关键帧" : "⚠ 未绑定关键帧"}`;
 
   $$("#node-tabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.nodeTab));
-  ["frames", "video"].forEach((k) => $("#tab-" + k)?.classList.toggle("hidden", k !== state.nodeTab));
+  ["frames", "video", "audio"].forEach((k) => $("#tab-" + k)?.classList.toggle("hidden", k !== state.nodeTab));
   renderKfSidebar(n);
   applyKfCollapse();
   if (state.nodeTab === "frames") renderFramesTab(n);
-  else renderVideoTab(n);
+  else if (state.nodeTab === "video") renderVideoTab(n);
+  else renderAudioTab(n);
 }
 
 /* ── 左侧关键帧列表：条目 = 关键帧缩略图；点击 = 切换启用（帧页/视频页重新导入该帧数据） ── */
@@ -296,6 +297,228 @@ function renderClipsMaterials(n) {
   });
 }
 
+/* ── 音轨页（与视频页同构：左播放口 + 右通道区留空 + 下素材音轨集合） ── */
+const APLAY = { list: [], idx: 0, single: false };
+
+const audioPlaced = (n) => (n.audios || [])
+  .map((a, i) => ({ a, i }))
+  .filter(({ a }) => a.start != null && a.end != null)
+  .sort((x, y) => x.a.start - y.a.start);
+
+function audioDetailRows(a) {
+  const on = a.start != null && a.end != null;
+  return [
+    ["出处", a.origin || "音频段"],
+    ["提示词", a.prompt || "—"],
+    ["本地地址", a.file ? "/data/" + a.file : "—"],
+    ["占位", on ? `${a.start.toFixed(1)}–${a.end.toFixed(1)}s` : "未占位（不进入音轨序列）"],
+  ];
+}
+
+function drawAudioBars(n) {
+  const box = $("#audio-bars");
+  if (!box) return;
+  const seed = Number(String(n.id).replace(/\D/g, "")) || 7;
+  let html = "";
+  for (let i = 0; i < 56; i++) {
+    const v = 22 + ((Math.sin(i * 0.7 + seed) + 1) / 2) * 68;
+    html += `<i style="height:${v.toFixed(0)}%"></i>`;
+  }
+  box.innerHTML = html;
+}
+
+function playAudioIdx() {
+  const el = $("#node-audio");
+  const item = APLAY.list[APLAY.idx];
+  if (!el || !item) return;
+  el.src = "/data/" + item.a.file + "?v=" + encodeURIComponent("a" + APLAY.idx + "-" + Date.now());
+  el.play().catch(() => toast("浏览器拦截播放：再点一次 ▶"));
+}
+
+function renderAudioChips(n) {
+  const box = $("#audio-clip-list");
+  if (!box) return;
+  if (!APLAY.list.length) {
+    box.innerHTML = `<span class="chip" style="color:var(--warn)">尚无已占位音轨段：音频通道接入后在此播放</span>`;
+    return;
+  }
+  if (APLAY.single) {
+    box.innerHTML = `<span class="chip">试听：音轨${APLAY.list[0].i + 1}（单段）</span>
+      <span class="chip clickable" data-aback>⏹ 返回音轨序列</span>`;
+    box.querySelector("[data-aback]")?.addEventListener("click", () => {
+      APLAY.single = false;
+      APLAY.list = audioPlaced(n);
+      APLAY.idx = 0;
+      renderAudioTab(n);
+    });
+    return;
+  }
+  box.innerHTML = APLAY.list.map(({ a, i }, k) =>
+    `<span class="chip clickable" data-a="${k}" title="占位 ${a.start.toFixed(1)}–${a.end.toFixed(1)}s · 点击从此段播放">音轨${i + 1} · ${a.start.toFixed(1)}–${a.end.toFixed(1)}s</span>`).join(" ");
+  box.querySelectorAll("[data-a]").forEach((el) => el.addEventListener("click", () => {
+    APLAY.idx = Number(el.dataset.a);
+    playAudioIdx();
+  }));
+}
+
+/* 音频通道折叠态（跨重渲染保持） */
+const AFOLD = {};
+function bindAudioFold(el, key) {
+  el.open = !!AFOLD[key];
+  el.addEventListener("toggle", () => { AFOLD[key] = el.open; });
+}
+
+/* 本地挂载音轨（零积分）：上传原文件落盘 → 入素材音轨集合并接尾占位 */
+async function mountLocalAudio(n, card, btn) {
+  const f = card.querySelector("[data-afile]").files[0];
+  if (!f) return toast("先选择一个音频文件（mp3 / wav / m4a / aac / flac / ogg）");
+  if (f.size > 200 * 1024 * 1024) return toast("音频超过 200MB，请压缩后再挂载");
+  btn.disabled = true;
+  const text = btn.textContent;
+  btn.textContent = "挂载中…";
+  try {
+    const dataUrl = await new Promise((res, rej) => {
+      const rd = new FileReader();
+      rd.onload = () => res(rd.result);
+      rd.onerror = rej;
+      rd.readAsDataURL(f);
+    });
+    const r = await api.post("/api/mount-audio", { nodeId: n.id, dataUrl });
+    if (!r.ok) throw new Error(r.error);
+    await syncFromServer();
+    toast(`音轨已挂载：${r.duration.toFixed(2)}s（${r.audio.start != null ? `占位 ${r.audio.start.toFixed(1)}–${r.audio.end.toFixed(1)}s` : "未占位（序列已满，手动调整）"}）`);
+  } catch (err) {
+    toast("挂载失败：" + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = text;
+  }
+}
+
+function renderAudioChannels(n) {
+  const box = $("#audio-channel-cards");
+  if (!box) return;
+  box.innerHTML = "";
+  const card = document.createElement("details");
+  card.className = "ch-card ch-fold";
+  card.innerHTML = `<summary class="ch-fold-head"><span class="ch-name">本地挂载 · 音轨</span><span class="ch-kind">LOCAL</span></summary>
+    <div class="ch-fold-body">
+      <div class="ch-channel">上传本地音频直接作为素材音轨（落盘原文件，零积分）</div>
+      <section class="ch-sec"><div class="sec-label">1 · 说明</div><div class="gpin">本地操作：零积分 · 不调用 RunningHub</div></section>
+      <section class="ch-sec"><div class="sec-label">2 · 选择音频</div>
+        <label class="field">音频文件（mp3 / wav / m4a / aac / flac / ogg）
+          <input type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg" data-afile></label>
+        <div class="gpin">📁 挂载后自动接尾占位（放不下则留未占位，可手动调整）</div>
+      </section>
+      <div class="ch-run"><button class="btn primary" data-amount>挂载为素材音轨</button></div>
+    </div>`;
+  bindAudioFold(card, "amount");
+  const btn = card.querySelector("[data-amount]");
+  btn.addEventListener("click", () => mountLocalAudio(n, card, btn));
+  box.appendChild(card);
+
+  const ph = document.createElement("div");
+  ph.className = "ch-card audio-ch-empty";
+  ph.innerHTML = `<div class="ch-channel" style="margin-bottom:6px">音频生成通道 · 暂留空</div>
+    <div class="gpin">待接入：音频生成 / 音频剪辑通道卡（与视频页「首尾帧视频」「自环拓展」对称）。</div>`;
+  box.appendChild(ph);
+}
+
+function renderAudios(n) {
+  const grid = $("#audios-grid"), empty = $("#audios-empty"), count = $("#audios-count");
+  if (!grid) return;
+  const list = n.audios || [];
+  const placed = list.filter((a) => a.start != null && a.end != null).length;
+  if (count) count.textContent = list.length ? `共 ${list.length} 段 · 已占位 ${placed} 段` : "共 0 段";
+  grid.innerHTML = "";
+  if (!list.length) {
+    empty.classList.remove("hidden");
+    empty.textContent = "尚无素材音轨：音频通道接入后，每次生成自动入集合并接尾占位";
+    return;
+  }
+  empty.classList.add("hidden");
+  list.forEach((a, i) => {
+    const on = a.start != null && a.end != null;
+    const el = document.createElement("div");
+    el.className = "audio-card" + (on ? " on" : "");
+    const bars = Array.from({ length: 18 }, (_, k) =>
+      `<i style="height:${(28 + ((Math.sin((k + 1) * (i + 2)) + 1) / 2) * 70).toFixed(0)}%"></i>`).join("");
+    el.innerHTML = `
+      <div class="audio-wave" data-aplay="${i}" title="点击试听本段">${bars}</div>
+      <div class="clip-cap"><span>音轨${i + 1} · ${Number(a.seconds || 0).toFixed(2)}s</span>
+        <span style="${on ? "color:var(--ok)" : "color:var(--warn)"}">${on ? `占位 ${a.start.toFixed(1)}–${a.end.toFixed(1)}s` : "未占位"}</span></div>
+      <div class="clip-pos">
+        <input type="number" step="0.1" min="0" max="${n.duration}" value="${on ? a.start : ""}" placeholder="开始" data-ak="start">
+        <span class="mono">–</span>
+        <input type="number" step="0.1" min="0" max="${n.duration}" value="${on ? a.end : ""}" placeholder="结束" data-ak="end">
+        <button class="btn" data-aplace="${i}">占位</button>
+        ${on ? `<button class="btn ghost" data-aclear="${i}" title="清除占位：本段不进入音轨序列">✕</button>` : ""}
+        <span class="mat-detail" data-adetail="${i}">详情</span>
+      </div>`;
+    bindDetail(el.querySelector(".mat-detail"), () => audioDetailRows(a));
+    el.querySelector("[data-aplay]").addEventListener("click", () => {
+      APLAY.list = [{ a, i }];
+      APLAY.idx = 0;
+      APLAY.single = true;
+      renderAudioChips(n);
+      playAudioIdx();
+    });
+    el.querySelector("[data-aplace]").addEventListener("click", async (ev) => {
+      const s = el.querySelector('[data-ak="start"]').value.trim();
+      const e2 = el.querySelector('[data-ak="end"]').value.trim();
+      if (s === "" || e2 === "") return toast("占位需同时填写开始与结束时间（秒）");
+      ev.target.disabled = true;
+      const r = await api.post("/api/audio-place", { nodeId: n.id, index: i, start: Number(s), end: Number(e2) });
+      ev.target.disabled = false;
+      if (!r.ok) return toast("占位失败：" + r.error);
+      await syncFromServer();
+      toast(`音轨${i + 1} 已占位 ${Number(s).toFixed(1)}–${Number(e2).toFixed(1)}s`);
+    });
+    const clr = el.querySelector("[data-aclear]");
+    if (clr) clr.addEventListener("click", async () => {
+      clr.disabled = true;
+      const r = await api.post("/api/audio-place", { nodeId: n.id, index: i, clear: true });
+      clr.disabled = false;
+      if (!r.ok) return toast("清除失败：" + r.error);
+      await syncFromServer();
+      toast(`音轨${i + 1} 已清除占位（不进入音轨序列）`);
+    });
+    grid.appendChild(el);
+  });
+}
+
+function renderAudioTab(n) {
+  const list = audioPlaced(n);
+  APLAY.single = false;
+  APLAY.list = list;
+  APLAY.idx = 0;
+  renderAudios(n);
+  renderAudioChannels(n);
+  renderAudioChips(n);
+  const el = $("#node-audio"), stage = $("#audio-empty-stage"), bars = $("#audio-bars");
+  if (!list.length) {
+    el.classList.add("hidden");
+    el.removeAttribute("src");
+    try { el.load(); } catch (e) { /* 无源 */ }
+    stage.classList.remove("hidden");
+    bars.classList.add("hidden");
+    const pb = $("#btn-audio-play");
+    if (pb) { pb.disabled = true; pb.title = "尚无已占位音轨段"; }
+    $("#audio-time").textContent = "0.0 / 0.0s";
+    $("#audio-progress").style.width = "0%";
+    return;
+  }
+  stage.classList.add("hidden");
+  bars.classList.remove("hidden");
+  const pb2 = $("#btn-audio-play");
+  if (pb2) { pb2.disabled = false; pb2.title = "播放 / 暂停（占位顺序连续播放）"; }
+  el.classList.remove("hidden");
+  drawAudioBars(n);
+  el.src = "/data/" + list[0].a.file;
+  $("#audio-time").textContent = `0.0 / ${Number(list[0].a.seconds || 0).toFixed(1)}s`;
+  $("#audio-progress").style.width = "0%";
+}
+
 /* ── 详情悬浮（素材帧 / 素材视频段共用；行结构方便后续拓展） ── */
 function bindDetail(anchor, rowsFn) {
   const box = $("#hover-detail");
@@ -328,11 +551,16 @@ function materialDetailRows(m) {
   ];
 }
 function clipDetailRows(c) {
+  const sl = c.selfLoop;
+  const g = (channelsOf("loop")[0] || {}).loopGate || { meanMax: 2, maxMax: 10 };
+  const loopText = !sl ? "—（未测：视频页「剪辑 · 自环拓展」点检查区间实测）"
+    : `mean ${sl.mean} / max ${sl.max}（${sl.frames} 帧${sl.mean <= g.meanMax && sl.max <= g.maxMax ? " · 自环 ✓ 可拓展" : " · 非自环 ✕ 禁止拓展"}）`;
   return [
     ["出处", c.origin || "首尾帧视频"],
     ["提示词", c.prompt || "—"],
     ["本地地址", c.file ? "/data/" + c.file : "—"],
     ["参考图地址", c.refs && c.refs.length ? c.refs.map((r) => "/data/" + r).join("\n") : "—"],
+    ["首尾一致性", loopText],
   ];
 }
 
@@ -404,7 +632,44 @@ export function initNodeView() {
     cancelAnimationFrame(state.play.node.raf);
     bus.dispatchEvent(new CustomEvent("render"));
   }));
-  $("#btn-node-play")?.addEventListener("click", toggleNodePlay);
+ $("#btn-node-play")?.addEventListener("click", toggleNodePlay);
+
+  /* 音轨播放口：单按钮切换播放/暂停；ended 自动接下一段（占位顺序）；进度条可点击 seek */
+  $("#btn-audio-play")?.addEventListener("click", () => {
+    const el = $("#node-audio");
+    if (!el) return;
+    if (el.paused) {
+      if (!el.getAttribute("src") && APLAY.list.length) playAudioIdx();
+      else el.play().catch(() => toast("浏览器拦截自动播放：再点一次 ▶"));
+    } else el.pause();
+  });
+  $("#audio-track")?.addEventListener("click", (e) => {
+    const el = $("#node-audio");
+    if (!el || !isFinite(el.duration) || el.duration <= 0) return;
+    const r = $("#audio-track").getBoundingClientRect();
+    el.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * el.duration;
+  });
+  const na = $("#node-audio");
+  if (na) {
+    na.addEventListener("timeupdate", () => {
+      const d = isFinite(na.duration) && na.duration > 0 ? na.duration : 0;
+      $("#audio-time").textContent = `${na.currentTime.toFixed(1)} / ${(d || 0).toFixed(1)}s`;
+      $("#audio-progress").style.width = d ? `${Math.min(100, (na.currentTime / d) * 100)}%` : "0%";
+    });
+    na.addEventListener("play", () => { $("#btn-audio-play").textContent = "⏸"; });
+    na.addEventListener("pause", () => { $("#btn-audio-play").textContent = "▶"; });
+    na.addEventListener("ended", () => {
+      if (APLAY.single || APLAY.idx + 1 >= APLAY.list.length) {
+        $("#btn-audio-play").textContent = "▶";
+        return;
+      }
+      APLAY.idx += 1;
+      playAudioIdx();
+    });
+  }
+  // 切 tab / 返回全局：音轨一律暂停，不跨页漏声
+  $$("#node-tabs .tab").forEach((b) => b.addEventListener("click", () => $("#node-audio")?.pause()));
+  $("#btn-back")?.addEventListener("click", () => $("#node-audio")?.pause());
 
   const nv = $("#node-video");
   if (nv) {

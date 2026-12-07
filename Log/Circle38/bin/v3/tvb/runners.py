@@ -242,6 +242,11 @@ def run_flf(j):
         overrides[last_key] = fn1 if len(picked) == 1 else RH.upload(C.DATA / picked[1])
     out_rel = f"clips/{node['id']}/flf-{j['id']}.mp4"
     charged, before, after, url, usage = _submit_and_wait(j, ch, overrides, out_rel)
+    # 自环画像：入库即测（供「剪辑·自环拓展」预判与段详情引用；失败不阻断出片）
+    try:
+        self_loop = media.loop_profile(out_rel)
+    except (RuntimeError, OSError):
+        self_loop = None
     # 素材视频入集合：默认自动接尾占位（接在已占末尾之后；放不下则留作未占位）
     T = float(node["duration"])
     tail = max((float(c["end"]) for c in media.node_clips(node) if c.get("end") is not None), default=0.0)
@@ -252,7 +257,7 @@ def run_flf(j):
         "file": out_rel, "seconds": duration, "taskId": j["taskId"],
         "charged": charged, "jobId": j["id"], "refs": picked,
         "origin": f"首尾帧视频（{ch['label']}）", "prompt": prompt,
-        "start": start, "end": end,
+        "start": start, "end": end, "selfLoop": self_loop,
     })
     pos = f"占位 {start:g}–{end:g}s" if start is not None else "未占位（序列已满，手动调整）"
     _finish(j, node, out_rel, charged, before, after,

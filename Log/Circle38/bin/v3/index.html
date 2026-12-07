@@ -124,6 +124,7 @@
     <nav id="node-tabs">
       <button class="tab active" data-tab="frames">1 · 帧</button>
       <button class="tab" data-tab="video">2 · 视频</button>
+      <button class="tab" data-tab="audio">3 · 音轨</button>
     </nav>
 
     <!-- 帧页：关键帧 + 素材帧集合 + 生成通道（右栏：图生图·素材帧卡在上、剪辑对齐在下；关键帧生成走左侧「＋ 新建」弹窗） -->
@@ -173,6 +174,37 @@
       <div id="clips-materials">
         <div id="clips-grid"></div>
         <div id="clips-empty" class="mat-empty"></div>
+      </div>
+    </div>
+
+    <!-- 音轨页：节点音轨播放口 + 音频通道（暂留空） + 素材音轨集合（布局与视频页对称） -->
+    <div id="tab-audio" class="tab-body hidden">
+      <div class="panel-title small"><span>本节点音轨与通道</span></div>
+      <div id="audio-row1">
+        <div id="audio-player">
+          <div id="audio-stage">
+            <div class="audio-empty" id="audio-empty-stage">
+              <div class="kf-empty-icon">🎵</div>
+              <div>尚无已占位音轨段</div>
+              <div class="hint">音频通道接入后，占位段在此连续播放</div>
+            </div>
+            <div id="audio-bars" class="audio-bars hidden"></div>
+          </div>
+          <audio id="node-audio" class="hidden" controls preload="metadata"></audio>
+          <div id="audio-controls">
+            <button class="btn icon" id="btn-audio-play">▶</button>
+            <div id="audio-track"><div id="audio-progress"></div></div>
+            <span id="audio-time" class="mono">0.0 / 0.0s</span>
+          </div>
+          <div id="audio-clip-list"></div>
+        </div>
+        <div id="audio-channel-cards"></div>
+      </div>
+
+      <div class="panel-title small"><span>素材音轨集合（占位后进入节点序列）</span><span class="hint" id="audios-count">—</span><span class="hint">每段必须定义 [开始,结束] 占位才进入音轨序列</span></div>
+      <div id="audios-materials">
+        <div id="audios-grid"></div>
+        <div id="audios-empty" class="mat-empty"></div>
       </div>
     </div>
       </div>

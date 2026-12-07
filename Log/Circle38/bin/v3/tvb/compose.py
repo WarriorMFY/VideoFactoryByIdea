@@ -87,64 +87,97 @@ def compose_tree(store, root_id=None, out_name="final.mp4"):
                     raise RuntimeError(f"「{k['name']}」插槽 {s}–{e}s 越界（父序列 0–{T}s）")
                 prev = e
 
-            base = media.normalize_sequence(node, "cmp")
-            base_dur = media.clip_duration(base)
-            if base_dur is None:
-                raise RuntimeError(f"节点「{node['name']}」序列时长解析失败")
-            if base_dur + 0.12 < T:
-                raise RuntimeError(
-                    f"节点「{node['name']}」序列 {base_dur:.2f}s 不足标称 {T:.2f}s：先补段或调整节点时长")
+            placed = media.placed_clips(node)
+            if not placed:
+                raise RuntimeError(f"节点「{node['name']}」尚无素材视频占位：先在素材视频集合中定义 [start,end]")
 
-            if not kids:
-                out = C.TMP / f"cmp-{node['id']}-{tag}.mp4"
-                media.trim_exact(base, out, 0, T)
-                return out
+            # ① 直通：无子节点 + 单段整段覆盖 [0,T] → 直接返回源文件（零编码、零后期）
+            if not kids and len(placed) == 1:
+                c0 = placed[0]
+                d0 = media.clip_duration(C.DATA / c0["file"]) or 0.0
+                if (float(c0["start"]) <= 1e-6 and float(c0["end"]) >= T - 1e-6
+                        and T - 0.12 <= d0 <= T + 0.12):
+                    return C.DATA / c0["file"]
 
-            inputs = ["-i", str(base)]
-            rendered = []
-            for k in kids:
-                s, e = float(k["slot"]["start"]), float(k["slot"]["end"])
-                seams.append({
-                    "node": k["id"], "name": k["name"],
-                    "seamIn": round(s, 2), "seamOut": round(e, 2),
-                    "absIn": round(offset + s, 2), "absOut": round(offset + e, 2),
-                })
-                cp = render(k, offset + s)
-                cd = media.clip_duration(cp)
-                if cd is not None and cd + 0.12 < (e - s):
+            # ② 组装时间轴片段：父段被插槽切开的部分 + 子节点成片（整段）
+            pieces = []
+            if kids:
+                free, prev = [], 0.0
+                for k in kids:
+                    s, e = float(k["slot"]["start"]), float(k["slot"]["end"])
+                    if s > prev + 1e-6:
+                        free.append((prev, s))
+                    prev = max(prev, e)
+                if T > prev + 1e-6:
+                    free.append((prev, T))
+                for a, b in free:
+                    for c in placed:
+                        s, e = float(c["start"]), float(c["end"])
+                        a2, b2 = max(a, s), min(b, e)
+                        if b2 - a2 > 1e-6:
+                            pieces.append({"a": a2, "b": b2, "off": a2 - s,
+                                           "src": C.DATA / c["file"]})
+                for k in kids:
+                    s, e = float(k["slot"]["start"]), float(k["slot"]["end"])
+                    seams.append({
+                        "node": k["id"], "name": k["name"],
+                        "seamIn": round(s, 2), "seamOut": round(e, 2),
+                        "absIn": round(offset + s, 2), "absOut": round(offset + e, 2),
+                    })
+                    cp = render(k, offset + s)
+                    cd = media.clip_duration(cp)
+                    if cd is not None and cd + 0.12 < (e - s):
+                        raise RuntimeError(
+                            f"子节点「{k['name']}」序列 {cd:.2f}s 不足插槽 {e - s:.2f}s：需补段或调整插槽（不静默定格）")
+                    pieces.append({"a": s, "b": e, "off": 0.0, "src": cp})
+            else:
+                for c in placed:
+                    pieces.append({"a": float(c["start"]), "b": float(c["end"]),
+                                   "off": 0.0, "src": C.DATA / c["file"]})
+            pieces.sort(key=lambda p: p["a"])
+
+            # ③ 同规格校验：尺寸/帧率/像素格式/SAR 不一致就拒绝（只拼接，不做缩放/变帧率）
+            specs = [media.video_spec(p["src"]) for p in pieces]
+            base = specs[0]
+            if not base:
+                raise RuntimeError(f"节点「{node['name']}」首段规格解析失败：{pieces[0]['src'].name}")
+            for i, sp in enumerate(specs[1:], start=2):
+                if media.spec_key(sp) != media.spec_key(base):
                     raise RuntimeError(
-                        f"子节点「{k['name']}」序列 {cd:.2f}s 不足插槽 {e - s:.2f}s：需补段或调整插槽（不静默定格）")
-                rendered.append((s, e, cp))
-                inputs += ["-i", str(cp)]
+                        f"节点「{node['name']}」第 {i} 段规格与首段不一致"
+                        f"（{media.spec_text(sp)} vs {media.spec_text(base)}）："
+                        f"本版只做拼接剪辑，不缩放/不变帧率；请先统一各段规格")
 
-            parts, labels = [], []
-            n_seg, prev = 0, 0.0
-            for idx, (s, e, cp) in enumerate(rendered, start=1):
-                if s > prev + 1e-6:
-                    parts.append(f"[0:v]trim=start={prev:.3f}:end={s:.3f},setpts=PTS-STARTPTS[g{n_seg}]")
-                    labels.append(f"[g{n_seg}]")
-                    n_seg += 1
-                parts.append(f"[{idx}:v]trim=0:{(e - s):.3f},setpts=PTS-STARTPTS[c{n_seg}]")
-                labels.append(f"[c{n_seg}]")
-                n_seg += 1
-                prev = e
-            if T > prev + 1e-6:
-                parts.append(f"[0:v]trim=start={prev:.3f}:end={T:.3f},setpts=PTS-STARTPTS[t0]")
-                labels.append("[t0]")
-                n_seg += 1
-            graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={n_seg}:v=1:a=0[v]"
+            # ④ 一次 filter：trim + concat（无 scale / 无 fps / 无任何滤镜）
+            inputs, parts, labels = [], [], []
+            for i, p in enumerate(pieces):
+                inputs += ["-i", str(p["src"])]
+                parts.append(f"[{i}:v]trim=start={p['off']:.3f}:"
+                             f"end={p['off'] + (p['b'] - p['a']):.3f},setpts=PTS-STARTPTS[s{i}]")
+                labels.append(f"[s{i}]")
+            graph = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(pieces)}:v=1:a=0[v]"
             out = C.TMP / f"cmp-{node['id']}-{tag}.mp4"
             media.ff(("-y", *inputs, "-filter_complex", graph, "-map", "[v]",
+                      "-t", f"{T:.3f}",
                       "-c:v", "libx264", "-preset", "fast", "-crf", "18",
-                      "-pix_fmt", "yuv420p", "-an", str(out)), timeout=1800)
+                      "-pix_fmt", base["pix"], "-an", str(out)), timeout=7200)
             return out
 
         rendered_root = render(root, 0.0)
+        # 混流：音轨只做「裁剪 + 拼接」（缺口补静音），视频流原样拷贝
+        audio = media.audio_edit(root, float(root["duration"]))
         final = C.OUT / out_name
-        shutil.copyfile(rendered_root, final)
+        final.with_suffix(".meta.json").unlink(missing_ok=True)
+        if audio:
+            media.mux_audio(rendered_root, audio, final, float(root["duration"]))
+            audio.unlink(missing_ok=True)
+        else:
+            shutil.copyfile(rendered_root, final)
         meta = {
             "treeId": root["id"], "created": time.strftime("%Y-%m-%d %H:%M:%S"),
             "engine": "dfs", "nodes": len(ids), "duration": float(root["duration"]),
+            "mode": ("direct" if str(rendered_root).startswith(str(C.CLIPS)) else "splice"),
+            "audio": bool(audio),
             "seams": seams,
         }
         jsave(C.OUT / (Path(out_name).stem + ".meta.json"), meta)

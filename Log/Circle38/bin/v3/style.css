@@ -304,6 +304,29 @@ main { flex: 1; min-height: 0; }
 
 /* 素材视频集合（对照素材帧集合）：每段可定义 [start,end] 占位，占位后进入节点序列 */
 #clips-materials { margin: 10px 0 6px; }
+/* ═══ 音轨页（与视频页同构：左播放口 3fr / 右通道列 1fr） ═══ */
+#audio-row1 { display: grid; grid-template-columns: 3fr 1fr; gap: 14px; margin-bottom: 6px; align-items: start; }
+#audio-player { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+#audio-stage { position: relative; background: #0c0c11; border: 1px solid var(--line); border-radius: 10px; min-height: 128px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#audio-stage .audio-empty { color: var(--dim); font-size: 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; padding: 18px; }
+#audio-bars { display: flex; align-items: center; gap: 3px; height: 128px; width: 100%; padding: 12px 14px; }
+#audio-bars i { flex: 1; background: linear-gradient(180deg, var(--accent), rgba(106,166,255,.18)); border-radius: 2px; opacity: .85; }
+#node-audio { width: 100%; margin: 8px 0 0; }
+#audio-controls { display: flex; align-items: center; gap: 10px; padding: 6px 2px 8px; }
+#audio-track { flex: 1; height: 6px; background: #0c0c11; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; cursor: pointer; }
+#audio-progress { height: 100%; width: 0; background: var(--accent); transition: width .12s; }
+#audio-clip-list { padding: 2px 0 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+#audios-materials { margin: 10px 0 6px; }
+#audios-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.audio-card {
+  width: 236px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden;
+}
+.audio-card.on { border-color: rgba(106,166,255,.45); }
+.audio-wave { height: 74px; display: flex; align-items: flex-end; gap: 2px; padding: 8px 10px; background: #0c0c11; }
+.audio-wave i { flex: 1; background: linear-gradient(180deg, var(--accent), rgba(106,166,255,.18)); border-radius: 2px; opacity: .85; }
+.audio-ch-empty { padding: 12px; }
+
 #clips-grid { display: flex; gap: 10px; flex-wrap: wrap; }
 .clip-card {
   width: 236px; background: var(--panel); border: 1px solid var(--line);
@@ -441,6 +464,13 @@ main { flex: 1; min-height: 0; }
   border: 1px dashed rgba(229,181,92,.35); border-radius: 6px; padding: 5px 8px; line-height: 1.6;
 }
 .ch-block.danger { color: var(--danger); background: rgba(224,108,108,.08); border-color: rgba(224,108,108,.4); }
+/* 剪辑·自环拓展：复制区间输入与判定行（绿=自环可拓展，红=非自环禁止） */
+.loop-range { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.loop-range input { width: 64px; }
+.loop-verdict { font-size: 11px; line-height: 1.5; }
+.loop-verdict.ok { color: var(--ok); }
+.loop-verdict.bad { color: var(--danger); }
+.loop-verdict.wait { color: var(--dim); }
 
 /* ═══ 表单 ═══ */
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--dim); }

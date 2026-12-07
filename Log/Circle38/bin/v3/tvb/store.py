@@ -204,6 +204,15 @@ class Store:
             kf.setdefault("clips", []).append(clip)
             self.save_tree()
 
+    def add_audio(self, node, rec):
+        """素材音轨追加（本地挂载/音频通道一次一段）：追加进启用关键帧的素材音轨集合。"""
+        with self.lock:
+            kf = self.active_keyframe(node)
+            if not kf:
+                raise RuntimeError("本节点尚无启用关键帧：音轨段必须归属于某个关键帧")
+            kf.setdefault("audios", []).append(rec)
+            self.save_tree()
+
     def update_active_keyframe(self, node, rel):
         """剪辑对齐回写：替换启用关键帧文件，素材帧集合重置为 [新文件]（视频段保留）。"""
         with self.lock:

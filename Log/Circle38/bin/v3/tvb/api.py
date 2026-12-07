@@ -3,6 +3,7 @@ import base64
 import json
 import os
 import re
+import shutil
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler
@@ -57,13 +58,16 @@ def _final_view():
             "engine": meta.get("engine"),
             "nodes": meta.get("nodes"),
             "duration": meta.get("duration"),
+            "mode": meta.get("mode"),
+            "audio": bool(meta.get("audio")),
         }
         jsave(C.OUT / "final.meta.json", meta)
         return {"file": "output/final.mp4", "mtime": int(fm.stat().st_mtime),
                 "size": fm.stat().st_size, "treeId": meta["treeId"],
                 "seams": meta["seams"], "created": meta["created"],
                 "engine": meta.get("engine"), "nodes": meta.get("nodes"),
-                "duration": meta.get("duration")}
+                "duration": meta.get("duration"), "mode": meta.get("mode"),
+                "audio": bool(meta.get("audio"))}
 
 
 def _trees_view():
@@ -82,6 +86,7 @@ def _node_view(n):
     v["assetImage"] = (kf or {}).get("file")
     v["materials"] = STORE.node_materials(n)
     v["clips"] = (kf or {}).get("clips") or []
+    v["audios"] = (kf or {}).get("audios") or []   # 素材音轨集合（音轨页；目前无音频通道，通常为空）
     v["keyframeList"] = kfl
     return v
 
@@ -114,6 +119,42 @@ def state_json():
 
 def _err(msg, code=200):
     return {"ok": False, "error": msg}, code
+
+
+# ── 剪辑·自环拓展：输入解析（节点/段/复制区间）与通道取用 ──
+def _loop_spec(node, body):
+    """解析并校验拓展输入；返回 {clips, idx, clip, dur, start, end}，非法抛 RuntimeError。"""
+    clips = media.node_clips(node)
+    if not clips:
+        raise RuntimeError("本节点尚无素材视频段：先跑首尾帧通道生成段")
+    try:
+        idx = int(body.get("index"))
+    except (TypeError, ValueError):
+        raise RuntimeError("index 必须是整数（素材视频集合下标）")
+    if idx < 0 or idx >= len(clips):
+        raise RuntimeError(f"素材视频索引 {idx} 越界（共 {len(clips)} 段）")
+    c = clips[idx]
+    dur = float(c.get("seconds") or 0) or (media.clip_duration(C.DATA / c["file"]) or 0)
+    if dur <= 0:
+        raise RuntimeError("本段时长解析失败：无法确定复制区间")
+    try:
+        s = 0.0 if body.get("start") in (None, "") else float(body.get("start"))
+        e = dur if body.get("end") in (None, "") else float(body.get("end"))
+    except (TypeError, ValueError):
+        raise RuntimeError("复制区间 start/end 必须是数值（秒，相对段内）")
+    if not (0 <= s < e <= dur + 0.12):
+        raise RuntimeError(f"复制区间越界：须在 [0, {dur:.2f}s] 内且 start < end")
+    if e - s < 0.3:
+        raise RuntimeError("复制区间至少 0.3s（不拉伸、不定格）")
+    return {"clips": clips, "idx": idx, "clip": c, "dur": dur,
+            "start": round(s, 3), "end": round(e, 3)}
+
+
+def _loop_channel():
+    ch = REG.default("loop")
+    if not ch or ch.get("kind") != "loop":
+        raise RuntimeError("剪辑通道未注册（channels.json 缺 loop 类别）")
+    return ch
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -326,7 +367,7 @@ class Handler(BaseHTTPRequestHandler):
         fdir.mkdir(parents=True, exist_ok=True)
         out = fdir / f"at-{kid}-{t:.1f}.png"
         if not out.exists():
-            seq = media.normalize_sequence(node, "self")
+            seq = media.sequence_edit(node, "self")
             media.extract_thumb(seq, t, out)
         return self._json({"ok": True, "t": round(t, 2),
                            "file": f"clips/{node['id']}/frames/at-{kid}-{t:.1f}.png"})
@@ -397,6 +438,69 @@ class Handler(BaseHTTPRequestHandler):
         return self._json({"ok": True, "assetImage": rel, "resolution": f"{w}×{h}", "aspect": asp,
                            "from": (f"{sz[0]}×{sz[1]}" if sz else None), "materialsCleared": cleared})
 
+    def _api_loopcheck(self, body):
+        """自环判定（只读 · 零积分）：复制区间首帧 vs 末帧 64×36 灰度差，阈值来自注册表 loopGate。"""
+        node = STORE.node(body.get("nodeId") or "")
+        if not node:
+            return self._json(_err("节点不存在")[0])
+        try:
+            sp = _loop_spec(node, body)
+            ch = _loop_channel()
+            prof = media.loop_profile(sp["clip"]["file"], sp["start"], sp["end"])
+        except RuntimeError as e:
+            return self._json(_err(str(e))[0])
+        ok, why = media.loop_gate(prof, ch.get("loopGate"))
+        return self._json({"ok": True, "selfLoop": prof, "pass": ok, "reason": why,
+                           "index": sp["idx"], "file": sp["clip"]["file"]})
+
+    def _api_repeat(self, body):
+        """剪辑通道·自环拓展（本地 ffmpeg · 零积分）：帧级复制 n 份，产物入集合、自动接尾占位。
+        前置硬闸：仅自环段（区间首末灰度差过 loopGate）可拓展；n×(区间) ≤ 节点时长。"""
+        node = STORE.node(body.get("nodeId") or "")
+        if not node:
+            return self._json(_err("节点不存在")[0])
+        if jobs.STOP:
+            return self._json(_err("紧急停止已触发：恢复后再拓展")[0])
+        try:
+            sp = _loop_spec(node, body)
+            ch = _loop_channel()
+            raw_n = body.get("factor") if body.get("factor") is not None else body.get("n")
+            try:
+                n = int(raw_n)
+            except (TypeError, ValueError):
+                raise RuntimeError("倍数 n 必须是整数（2–20）")
+            if not (2 <= n <= 20):
+                raise RuntimeError(f"倍数 n 必须在 2–20 之间（收到 {n}）")
+            prof = media.loop_profile(sp["clip"]["file"], sp["start"], sp["end"])
+            ok, why = media.loop_gate(prof, ch.get("loopGate"))
+            if not ok:
+                raise RuntimeError(f"该段不是自环段，禁止复制拓展：{why}")
+            d = round(sp["end"] - sp["start"], 3)
+            T = float(node["duration"])
+            if d * n > T + 1e-6:
+                raise RuntimeError(f"拓展后 {n}×{d:.2f}={d * n:.2f}s 超过节点时长 {T:g}s（占位放不下）")
+            rel = f"clips/{node['id']}/loop-{uuid.uuid4().hex[:6]}.mp4"
+            (C.DATA / rel).parent.mkdir(parents=True, exist_ok=True)
+            total, cut_dur = media.repeat_extend(sp["clip"]["file"], C.DATA / rel,
+                                                 n, sp["start"], sp["end"])
+        except RuntimeError as e:
+            return self._json(_err(str(e))[0])
+        tail = max((float(c["end"]) for c in sp["clips"] if c.get("end") is not None), default=0.0)
+        start, end = tail, min(tail + total, T)
+        if end - start < 0.3:
+            start, end = None, None
+        clip = {
+            "file": rel, "seconds": total, "charged": 0.0,
+            "origin": (f"剪辑·自环拓展（段{sp['idx'] + 1} 区间 {sp['start']:g}–{sp['end']:g}s × {n}"
+                       f" · 区间裁切 {cut_dur:g}s + 帧级复制）"),
+            "prompt": "", "refs": [], "srcFile": sp["clip"]["file"], "srcIndex": sp["idx"],
+            "factor": n, "srcRange": [sp["start"], sp["end"]], "selfLoop": prof,
+            "start": start, "end": end,
+        }
+        STORE.add_clip(node, clip)
+        return self._json({"ok": True, "clip": clip, "selfLoop": prof, "factor": n,
+                           "cut": cut_dur, "total": total, "placed": [start, end]})
+
     def _api_node_video(self, body):
         node = STORE.node(body.get("nodeId") or "")
         if not node:
@@ -451,6 +555,105 @@ class Handler(BaseHTTPRequestHandler):
             c["start"], c["end"] = round(s, 3), round(e, 3)
             STORE.save_tree()
         return self._json({"ok": True, "clip": c})
+
+    def _api_audio_place(self, body):
+        """素材音轨占位编辑：定义某段 [start,end]（音频通道/本地挂载共用）。"""
+        node = STORE.node(body.get("nodeId") or "")
+        if not node:
+            return self._json(_err("节点不存在")[0])
+        audios = (Store.active_keyframe(node) or {}).get("audios") or []
+        try:
+            idx = int(body.get("index"))
+        except (TypeError, ValueError):
+            return self._json(_err("index 必须是整数")[0])
+        if idx < 0 or idx >= len(audios):
+            return self._json(_err(f"素材音轨索引 {idx} 越界（共 {len(audios)} 段）")[0])
+        a = audios[idx]
+        if body.get("clear"):
+            with STORE.lock:
+                a["start"], a["end"] = None, None
+                STORE.save_tree()
+            return self._json({"ok": True, "audio": a})
+        try:
+            s, e = float(body.get("start")), float(body.get("end"))
+        except (TypeError, ValueError):
+            return self._json(_err("start/end 必须是数值（秒）")[0])
+        T = float(node["duration"])
+        if not (0 <= s < e <= T + 1e-6):
+            return self._json(_err(f"占位区间越界：须在 [0, {T:g}s] 内且 start < end")[0])
+        dur = e - s
+        if dur < 0.3:
+            return self._json(_err("占位时长至少 0.3s")[0])
+        sec = float(a.get("seconds") or 0)
+        if dur > sec + 0.12:
+            return self._json(_err(f"占位时长 {dur:.2f}s 超过本段实际时长 {sec:.2f}s（不拉伸、不定格）")[0])
+        for i, o in enumerate(audios):
+            if i == idx or o.get("start") is None:
+                continue
+            os_, oe = float(o["start"]), float(o["end"])
+            if s < oe - 1e-6 and e > os_ + 1e-6:
+                return self._json(_err(f"占位与音轨{i}（{os_:g}–{oe:g}s）重叠：同一时段只能有一段音轨")[0])
+        with STORE.lock:
+            a["start"], a["end"] = round(s, 3), round(e, 3)
+            STORE.save_tree()
+        return self._json({"ok": True, "audio": a})
+
+    def _api_mount_audio(self, body):
+        """本地挂载音轨（零积分）：上传 dataURL 或服务器本地路径 → 落盘入素材音轨集合，自动接尾占位。"""
+        node = STORE.node(body.get("nodeId") or "")
+        if not node:
+            return self._json(_err("节点不存在")[0])
+        if not Store.active_keyframe(node):
+            return self._json(_err("本节点尚无启用关键帧：素材音轨必须归属于某个关键帧")[0])
+        exts = ("mp3", "wav", "m4a", "aac", "flac", "ogg", "opus")
+        src = str(body.get("path") or "").strip()
+        if src:
+            p = Path(src)
+            try:
+                p.resolve().relative_to(C.REPO)
+            except ValueError:
+                return self._json(_err("本地路径必须位于仓库目录内")[0])
+            if not p.exists():
+                return self._json(_err(f"文件不存在：{src}")[0])
+            ext = p.suffix.lstrip(".").lower()
+            if ext not in exts:
+                return self._json(_err(f"不支持的音频扩展名 .{ext}（可选：{', '.join(exts)}）")[0])
+            rel = f"clips/{node['id']}/mounted-audio-{uuid.uuid4().hex[:6]}.{ext}"
+            (C.DATA / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, C.DATA / rel)
+            origin = f"本地挂载音轨（本地路径 · {p.name}）"
+        else:
+            m = re.match(r"^data:audio/(mpeg|mp3|wav|x-wav|wave|mp4|x-m4a|aac|flac|ogg|opus);base64,(.+)$",
+                         str(body.get("dataUrl") or ""), re.S)
+            if not m:
+                return self._json(_err("仅支持 mp3 / wav / m4a / aac / flac / ogg / opus 的 dataURL，或提供 path")[0])
+            try:
+                raw = base64.b64decode(m.group(2), validate=True)
+            except Exception:
+                return self._json(_err("音频 base64 解码失败")[0])
+            if len(raw) > 200 * 1024 * 1024:
+                return self._json(_err("音频超过 200MB")[0])
+            ext = {"mpeg": "mp3", "mp3": "mp3", "wav": "wav", "x-wav": "wav", "wave": "wav",
+                   "mp4": "m4a", "x-m4a": "m4a", "aac": "aac", "flac": "flac",
+                   "ogg": "ogg", "opus": "opus"}[m.group(1)]
+            rel = f"clips/{node['id']}/mounted-audio-{uuid.uuid4().hex[:6]}.{ext}"
+            (C.DATA / rel).parent.mkdir(parents=True, exist_ok=True)
+            (C.DATA / rel).write_bytes(raw)
+            origin = "本地挂载音轨（上传原文件）"
+        dur = media.clip_duration(C.DATA / rel)
+        if not dur:
+            return self._json(_err("音频时长解析失败：文件可能损坏或不是受支持的音频")[0])
+        kf = Store.active_keyframe(node)
+        T = float(node["duration"])
+        tail = max((float(a["end"]) for a in (kf.get("audios") or []) if a.get("end") is not None),
+                   default=0.0)
+        start, end = tail, min(tail + dur, T)
+        if end - start < 0.3:
+            start, end = None, None
+        rec = {"file": rel, "seconds": round(dur, 3), "start": start, "end": end,
+               "origin": origin, "prompt": "", "refs": []}
+        STORE.add_audio(node, rec)
+        return self._json({"ok": True, "audio": rec, "duration": round(dur, 3)})
 
     def _api_keyframe_pick(self, body):
         """切换启用关键帧（= 关键帧列表当前选中项）：帧页/视频页随之重新导入该帧的素材帧与素材视频集合。"""
@@ -557,7 +760,9 @@ class Handler(BaseHTTPRequestHandler):
             rel, seams = compose.compose_tree(STORE, root_id=root_id)
         except RuntimeError as e:
             return self._json(_err(str(e))[0])
-        return self._json({"ok": True, "file": rel, "seams": seams})
+        meta = jload(C.OUT / "final.meta.json", {}) or {}
+        return self._json({"ok": True, "file": rel, "seams": seams,
+                           "mode": meta.get("mode"), "audio": bool(meta.get("audio"))})
 
     def _api_seamcheck(self, body):
         rel = str(body.get("file") or "output/final.mp4")

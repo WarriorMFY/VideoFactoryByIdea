@@ -20,7 +20,8 @@ for _d in (DATA, CLIPS, JOBS, TMP, OUT):
 
 # 通道类别：生成通道三栏位 + 剪辑通道（同一注册文件管理）
 GEN_KINDS = ("t2i", "i2i", "flf")
-KINDS = GEN_KINDS + ("align",)
+EDIT_KINDS = ("align", "loop")   # 剪辑通道：本地 ffmpeg，零积分，无 webappId
+KINDS = GEN_KINDS + EDIT_KINDS
 PARAMS = ("resolution", "aspect", "fps")
 DEFAULT_OPTION_KEYS = {"resolution": "resolutions", "aspect": "aspects", "fps": "fps"}
 DEFAULT_PARAM_LABELS = {"resolution": "分辨率", "aspect": "比例", "fps": "帧率"}

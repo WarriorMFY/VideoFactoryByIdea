@@ -177,6 +177,144 @@ function mountCard(n) {
   return card;
 }
 
+/* ── 视频页：剪辑·自环拓展卡（本地 ffmpeg 零积分；仅自环段可拓展） ── */
+const LOOPSEL = {};   // nodeId -> 选中源段下标（界面态）
+const LOOPCHK = {};   // `${file}|${s}|${e}` -> {selfLoop,pass,reason}（只读判定缓存，零积分）
+
+const loopGate = () => (channelsOf("loop")[0] || {}).loopGate || { meanMax: 2, maxMax: 10 };
+const loopGateText = () => {
+  const g = loopGate();
+  return `mean ≤ ${g.meanMax} 且 max ≤ ${g.maxMax}`;
+};
+
+function loopCard(n) {
+  const ch = channelsOf("loop")[0];
+  if (!ch) return null;
+  const clips = n.clips || [];
+  const card = document.createElement("details");
+  card.className = "ch-card ch-fold";
+  const head = `<summary class="ch-fold-head"><span class="ch-name">自环拓展</span><span class="ch-kind">LOOP</span></summary>`;
+  if (!clips.length) {
+    card.innerHTML = `${head}
+      <div class="ch-fold-body">
+        <div class="ch-channel">${escapeHtml(ch.label)}</div>
+        ${sec("1 · 判定门槛（注册表）", `<div class="gpin">🧭 自环判据：复制区间首帧 vs 末帧 64×36 灰度差 ${loopGateText()}</div>`)}
+        ${block("本节点尚无素材视频段：先跑首尾帧通道生成段")}
+      </div>`;
+    bindFold(card, "loop");
+    return card;
+  }
+  const sel = Math.min(Math.max(LOOPSEL[n.id] ?? 0, 0), clips.length - 1);
+  const dur = Number(clips[sel].seconds || 0);
+  const opts = clips.map((x, i) => {
+    const on = x.start != null && x.end != null;
+    return `<option value="${i}"${i === sel ? " selected" : ""}>段${i + 1} · ${Number(x.seconds || 0).toFixed(2)}s${on ? ` · 占位 ${x.start.toFixed(1)}–${x.end.toFixed(1)}s` : " · 未占位"}</option>`;
+  }).join("");
+  card.innerHTML = `${head}
+    <div class="ch-fold-body">
+      <div class="ch-channel">${escapeHtml(ch.label)}</div>
+      ${sec("1 · 判定门槛（注册表）", `<div class="gpin">🧭 自环判据：复制区间首帧 vs 末帧 64×36 灰度差 ${loopGateText()}；不满足禁止拓展（非自环段的复制接点是回跳硬切）</div>`)}
+      ${sec("2 · 源段与复制区间", `
+        <label class="field">源段<select data-p="clip">${opts}</select></label>
+        <div class="gpin">✂ 复制区间（段内秒）· 段长 ${dur.toFixed(2)}s · 默认整段</div>
+        <div class="loop-range">
+          <input type="number" step="0.1" min="0" max="${dur}" value="0.00" data-p="s" title="复制区间起点（段内秒）">
+          <span class="mono">–</span>
+          <input type="number" step="0.1" min="0" max="${dur}" value="${dur.toFixed(2)}" data-p="e" title="复制区间终点（段内秒）">
+        </div>
+        <div class="ch-run"><button class="btn ghost" type="button" data-check>检查区间</button></div>
+        <div class="loop-verdict wait" data-verdict>判定中…</div>`)}
+      ${sec("3 · 倍数与结果", `
+        <label class="field">总倍率 n（2–20）<input type="number" min="2" max="20" step="1" value="2" data-p="n"></label>
+        <div class="gpin" data-calc>—</div>`)}
+      ${runRow("loop", false, "复制拓展 → 生成新段")}
+      <div data-block></div>
+    </div>`;
+  bindFold(card, "loop");
+  bindLoop(card, n, clips, sel);
+  return card;
+}
+
+function bindLoop(card, n, clips, sel) {
+  const sEl = card.querySelector('[data-p="s"]');
+  const eEl = card.querySelector('[data-p="e"]');
+  const nEl = card.querySelector('[data-p="n"]');
+  const vEl = card.querySelector("[data-verdict]");
+  const calcEl = card.querySelector("[data-calc]");
+  const runBtn = card.querySelector('[data-run="loop"]');
+  let pass = false;
+
+  const calc = () => {
+    const d = Math.max(0, Number(eEl.value) - Number(sEl.value));
+    const k = Math.max(2, Math.min(20, Math.round(Number(nEl.value) || 2)));
+    const total = d * k;
+    const over = total > n.duration + 1e-6;
+    calcEl.textContent = `源区间 ${d.toFixed(2)}s × ${k} = ${total.toFixed(2)}s（节点时长 ${n.duration.toFixed(1)}s${over ? " · 超长：占位放不下" : ""}）`;
+    calcEl.style.color = over ? "var(--danger)" : "";
+    return { d, k, over };
+  };
+  const verdict = (cls, text) => { vEl.className = "loop-verdict " + cls; vEl.textContent = text; };
+  const apply = (r) => {
+    const sl = r.selfLoop || {};
+    pass = !!r.pass;
+    if (pass) verdict("ok", `自环 ✓ mean ${sl.mean} / max ${sl.max}（${sl.frames} 帧）`);
+    else verdict("bad", `非自环 ✕ mean ${sl.mean} / max ${sl.max} —— ${r.reason || "禁止复制拓展"}`);
+    const { over } = calc();
+    runBtn.disabled = !pass || over;
+    runBtn.title = pass ? (over ? "拓展后超过节点时长：缩短倍数或区间" : "") : "仅自环段可拓展";
+  };
+
+  const check = async () => {
+    const s = Number(sEl.value), e = Number(eEl.value);
+    const key = `${clips[sel].file}|${s}|${e}`;
+    if (LOOPCHK[key]) return apply(LOOPCHK[key]);
+    verdict("wait", "判定中…");
+    runBtn.disabled = true;
+    let r;
+    try { r = await api.post("/api/loopcheck", { nodeId: n.id, index: sel, start: s, end: e }); }
+    catch (err) { return verdict("bad", "判定失败：" + err.message); }
+    if (!r.ok) return verdict("bad", "判定失败：" + r.error);
+    LOOPCHK[key] = r;
+    apply(r);
+  };
+
+  card.querySelector('[data-p="clip"]').addEventListener("change", (e) => {
+    LOOPSEL[n.id] = Number(e.target.value);
+    renderVideoChannel(getNode(n.id));
+  });
+  [sEl, eEl].forEach((el) => el.addEventListener("input", () => {
+    pass = false;
+    runBtn.disabled = true;
+    verdict("wait", "区间已改：点「检查区间」重新判定");
+    calc();
+  }));
+  nEl.addEventListener("input", calc);
+  card.querySelector("[data-check]").addEventListener("click", check);
+  runBtn.addEventListener("click", async () => {
+    const { k, over } = calc();
+    if (over) return toast("拓展后超过节点时长：缩短倍数或复制区间");
+    if (!pass) return toast("仅自环段可拓展：先点「检查区间」");
+    runBtn.disabled = true;
+    const text = runBtn.textContent;
+    runBtn.textContent = "拓展中…";
+    let r;
+    try {
+      r = await api.post("/api/repeat", { nodeId: n.id, index: sel, factor: k,
+        start: Number(sEl.value), end: Number(eEl.value) });
+    } catch (err) {
+      runBtn.textContent = text; runBtn.disabled = false;
+      return toast("拓展失败：" + err.message);
+    }
+    runBtn.textContent = text;
+    runBtn.disabled = false;
+    if (!r.ok) return toast("拓展失败：" + r.error);
+    await syncFromServer();
+    toast(`自环拓展完成：×${r.factor} → ${r.total.toFixed(2)}s（区间裁切 ${r.cut}s + 帧级复制 · 零积分${r.placed[0] != null ? ` · 占位 ${r.placed[0].toFixed(1)}–${r.placed[1].toFixed(1)}s` : " · 未占位（序列已满，手动调整）"}）`);
+  });
+  calc();
+  check(); // 打开即判（结果按 file|a|b 缓存，重渲染不重复解码）
+}
+
 /* ── 帧页：剪辑·全局对齐卡（本地 ffmpeg · 零积分） ── */
 function alignCard(n) {
   const alignCh = channelsOf("align")[0];
@@ -335,6 +473,8 @@ export async function renderVideoChannel(n) {
   if (!card) return; // 预判期间已切走
   box.innerHTML = "";
   box.appendChild(card);
+  const lp = loopCard(n);
+  if (lp) box.appendChild(lp);
 }
 
 /* ── 动作：运行 / 挂载 / 对齐 ── */

@@ -66,6 +66,8 @@ class Registry:
             if not c.get("id") or c["id"] in ids:
                 raise SystemExit("channels.json：通道 id 缺失或重复")
             ids.add(c["id"])
+            if c.get("paramless"):
+                continue  # 无参数通道（如剪辑·自环拓展：参数在源段与倍数上，不占三栏参数）
             for p in C.PARAMS:
                 if p == "fps" and p not in c:
                     continue  # 帧率可选：图片通道没有该参数
