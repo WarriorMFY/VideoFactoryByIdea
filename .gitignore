@@ -38,6 +38,14 @@ Tool/_deps_matte/
 *.mkv
 *.flv
 *.wmv
+# 音频同理（挂载音轨等本机素材留在 Log/Workspace，只把指写进文档）
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.opus
 
 # Web 工具运行时垃圾：无头浏览器 profile、旧版生成产物、临时截图
 Tool/director-editor/_shot-profile/
