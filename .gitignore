@@ -9,6 +9,11 @@ Skill/**/.env
 __pycache__/
 *.pyc
 
+# Node 依赖与 Remotion 缓存不入库（Log/Circle39/bin/remotion 重建：npm install）
+node_modules/
+.remotion/
+Log/Circle39/bin/remotion/out/
+
 # Tool/_deps 是本机依赖缓存（cv2 / Pillow / numpy），由 Tool/setup_deps.py 重建，不入库
 Tool/_deps/
 # Tool/_deps_cv4 只为 Haar 级联补的 opencv 4.12（cv2 5.0 已移除 CascadeClassifier），同样不入库
